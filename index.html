@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.remove('no-js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konstantinos Andriotis — PhD Student &amp; Photographer</title>
+<meta name="description" content="Personal website of Konstantinos Andriotis, PhD student in evolutionary biology and genetics. Research, projects, and photography.">
+<meta name="theme-color" content="#F8FDFC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306414D'/%3E%3Cpath d='M10 5c0 11 12 11 12 22M22 5c0 11-12 11-12 22' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M12.5 9h7M12.5 23h7' stroke='%23FFC93F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  HOW TO CUSTOMIZE THIS FILE
+  ============================================================
+  Keep index.html and the "images" folder together.
+
+  1. COLOURS   They live in :root at the top of the CSS.
+               Change one there and the page, the animals and the
+               letters of the DNA all follow. The two strands and
+               the deepest water tone sit in startOpening().
+  2. PHOTOS    Every picture is a normal file in images/.
+               To swap one, save the new photo under the same
+               name. Gallery photos come in two sizes: name.jpg
+               (the tile) and name-large.jpg (the full view).
+               A tile can be "big", "tall", "wide" or plain.
+  3. SCHOOLS   Under "Education", oldest first. Copy an <li> to add
+               one and put its logo, a square picture, in
+               images/schools/. class="path__side" hangs a school
+               below the line; class="path__now" marks the current
+               one in yellow.
+  4. LOGOS     The row under the portrait uses images/logos/. The
+               --w beside each one sets its width.
+  5. NEWS, PROJECTS, PUBLICATIONS, HONORS
+               Copy and paste an <li> or <article> to add one.
+               The class of an update card is its colour: yellow,
+               coral, water, deep, or none for white. The drawing
+               is the <svg>; a card also works without one.
+  6. LINKS     Search for href="#" to find links that still
+               need an address.
+               The "Updated" date beside the CV link is plain text:
+               change it when you replace the CV.
+  7. THE DNA   Speed, size and angle are in startOpening() in
+               the script. The letters it spells come from the
+               tiles in class="seq__row". Where 3D is switched
+               off, visitors see images/opening-still.jpg.
+  8. MOVEMENT  Each section slides over the one before it. How far
+               is --slide and how narrow it starts is --narrow, in
+               :root (0px and 1 switch it off). If you change the
+               order of the sections, the word after-paper,
+               after-foam or after-deep on each one names the
+               colour of the section above it.
+  ============================================================
+-->
+
+<style>
+  /* ============================================================
+     COLOURS: change them here and the whole page follows,
+     including the DNA, the water and the base-pair letters.
+     ============================================================ */
+  :root {
+    color-scheme: light;
+
+    /* water */
+    --ink: #08313A;          /* text */
+    --ink-soft: #43636B;     /* secondary text */
+    --deep: #06414D;         /* dark sections, buttons */
+    --lagoon: #0A7182;       /* links, small headings */
+    --water: #7FD3CF;        /* the lagoon behind the DNA */
+    --water-soft: #BFE9E5;
+    --foam: #EDF8F6;         /* tinted sections */
+    --line: #CDE4E2;
+    --paper: #FFFFFF;
+
+    /* reef accents, shared with the base pairs of the DNA */
+    --yellow: #FFC93F;       /* A: butterflyfish yellow */
+    --coral: #FF8F70;        /* T: red-eft coral */
+    --mint: #DDF7EF;         /* G */
+    --teal: #4FB3C8;         /* C */
+
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --body: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+    --page: 1280px;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --nav: 72px;
+    --radius: 14px;
+
+    /* movement: how far a section slides, how narrow it starts, how far text rises */
+    --slide: 110px;
+    --narrow: .88;
+    --rise: clamp(36px, 4.5vw, 60px);
+    --glide: cubic-bezier(.16, .84, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(10, 113, 130, .16); }
+  time, #viewerNum { font-variant-numeric: tabular-nums; }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--display); font-variation-settings: 'SOFT' 60, 'WONK' 0; text-wrap: balance; }
+  em { font-style: italic; }
+  .nb { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  ::selection { background: var(--yellow); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--lagoon); outline-offset: 3px; border-radius: 4px; }
+  .deep :focus-visible { outline-color: var(--yellow); }
+
+  .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--deep); color: #fff; padding: .8em 1.2em; border-radius: 0 0 8px 0; }
+  .skip-link:focus { left: 0; }
+
+  .wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* ---------- navigation ---------- */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
+  .nav::before {
+    content: ''; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none; transition: opacity .25s;
+    background: linear-gradient(rgba(255, 255, 255, .78), rgba(255, 255, 255, 0));
+  }
+  .nav.is-scrolled { background: rgba(255, 255, 255, .95); border-color: var(--line); }
+  .nav.is-scrolled::before { opacity: 0; }
+  .nav__inner { height: var(--nav); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .nav__mark { flex: none; display: flex; align-items: center; min-height: 48px; }
+  .nav__mark img { height: 36px; width: auto; }
+  .nav__links { display: flex; align-items: center; gap: clamp(1rem, 1.9vw, 1.8rem); }
+  .nav__links a { position: relative; padding: .62rem 0; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav__links a:not(.nav__cta)::after {
+    content: ''; position: absolute; inset: auto 0 .3rem; height: 3px; border-radius: 3px; background: var(--yellow);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .nav__links a:hover::after, .nav__links a[aria-current]::after { transform: scaleX(1); }
+  .nav__links .nav__cta { padding: .62rem 1.2rem; border-radius: 99px; background: var(--deep); color: #fff; transition: background .2s, transform .12s; }
+  .nav__links .nav__cta:hover { background: var(--lagoon); }
+  .nav__toggle { display: none; min-height: 44px; padding: 0 1.15rem; border: 0; border-radius: 99px; background: var(--deep); color: #fff; font: 500 .96875rem var(--body); cursor: pointer; }
+
+  .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; padding: 1rem var(--gutter) 2rem; background: var(--deep); color: #fff; overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .menu, .viewer { overscroll-behavior: contain; }
+  .menu.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .25s; }
+  .menu__close { align-self: flex-end; min-height: 44px; padding: 0 1.15rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: 99px; background: none; color: #fff; font: 500 .96875rem var(--body); cursor: pointer; }
+  .menu nav { margin-block: auto; display: grid; gap: .35rem; }
+  .menu nav a { padding: .3rem 0; font: 500 clamp(1.9rem, 9vw, 2.75rem)/1.2 var(--display); text-decoration: none; }
+  .menu nav a:hover { color: var(--yellow); }
+
+  /* ---------- opening: a screen of its own ---------- */
+  .hero {
+    --least: 35rem; --beside: 1;      /* smallest height; helix beside the words (1) or below them (0) */
+    /* it stays where it is while the page slides up over it */
+    position: sticky; top: min(0px, 100vh - var(--least)); top: min(0px, 100svh - var(--least));
+    isolation: isolate; overflow: hidden; display: grid; align-items: center;
+    min-height: max(100vh, var(--least)); min-height: max(100svh, var(--least));
+    padding-block: calc(var(--nav) + 1rem) 6rem;
+    /* the same water as the 3D scene, shown for the moment before it starts */
+    background: radial-gradient(ellipse 60% 95% at 76% 45%, var(--water) 0%, var(--water-soft) 52%, transparent 100%), #F3FBFA;
+  }
+  /* the page itself, and every section on it, is a window with rounded corners that slides over what came before.
+     Each has a top edge with the corners and the shadow (::after) and a body of one plain colour (::before): that moves without any repainting */
+  .sheet { --round: clamp(24px, 3vw, 40px); position: relative; z-index: 1; scroll-margin-top: calc(var(--round) * -1); }
+  .sheet > *, .win, .win > .wrap { position: relative; z-index: 1; }
+  :is(.sheet, .win)::before, :is(.sheet, .win)::after { content: ''; position: absolute; z-index: 0; inset: var(--round) 0 0; background: var(--own, var(--paper)); pointer-events: none; }
+  :is(.sheet, .win)::after { inset: 0 0 auto; height: calc(var(--round) * 2); border-radius: var(--round) var(--round) 0 0; box-shadow: 0 -26px 46px -24px rgba(6, 65, 77, .45); }
+  .win::before { bottom: -2px; }      /* reaches just under the next section, so no hairline shows where two of them meet */
+  .sheet::before { bottom: 200px; }
+  .sheet::after { box-shadow: 0 -26px 46px -24px rgb(6 65 77 / calc(var(--lift, 0) * .5)); }      /* its shadow only shows once the page is on the move */
+  /* a still picture of the same scene, for browsers that cannot draw it live */
+  .hero--still, .no-js .hero { background: #F3FBFA url(images/opening-still.jpg) 100% 50% / cover no-repeat; }
+  .hero__scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; touch-action: pan-y; opacity: 0; transition: opacity .7s ease; }
+  .hero__scene.is-on { opacity: 1; }
+  .hero .wrap { pointer-events: none; }
+  .hero__copy { max-width: 38rem; pointer-events: auto; animation: rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero__role { font-weight: 500; color: color-mix(in srgb, var(--lagoon) 72%, var(--deep)); }
+  .hero h1 { margin: .9rem 0 1.4rem; font-size: clamp(2.9rem, min(6.3vw, 11.5svh), 5.9rem); font-weight: 600; line-height: .98; letter-spacing: -.028em; }
+  .hero__lead { max-width: 23em; font: 400 clamp(1.3rem, 2.05vw, 1.75rem)/1.35 var(--display); font-variation-settings: 'SOFT' 60; text-wrap: balance; }
+  .hero__sub { text-wrap: balance; max-width: 33em; margin-top: 1.1rem; color: color-mix(in srgb, var(--ink-soft) 60%, var(--ink)); }
+  .hero__go { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 500; text-decoration: none; transition: background .2s, color .2s, box-shadow .2s, transform .12s; }
+  .btn:active, .contact__mail:active, .nav__cta:active, .nav__toggle:active, .menu__close:active, .seq__pause:active, .viewer__btn:active { transform: scale(.96); }
+  .btn:hover { background: var(--lagoon); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  /* the base pairs that the helix spells, as alignment tiles */
+  .seq { position: absolute; right: max(var(--gutter), calc((100% - var(--page)) / 2)); bottom: 1.9rem; display: flex; align-items: center; gap: .6rem; }
+  .seq__row { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; padding: .55rem .7rem; border-radius: 12px; background: rgba(255, 255, 255, .86); font: 500 .8125rem/1 var(--mono); }
+  .seq__row i { flex: 0 1 auto; width: 15px; min-width: 0; display: grid; place-items: center; height: 20px; border-radius: 3px; font-style: normal; transition: transform .25s, box-shadow .25s; }
+  .seq__row span:first-child { padding-right: 6px; } .seq__row span:last-child { padding-left: 6px; }
+  .seq .A { background: var(--yellow); } .seq .T { background: var(--coral); } .seq .C { background: var(--teal); }
+  .seq .G { background: color-mix(in srgb, var(--mint) 84%, var(--lagoon)); }
+  .seq__row i.is-read { transform: translateY(-5px) scale(1.18); box-shadow: 0 4px 10px rgba(8, 49, 58, .3); }
+  .seq__pause { flex: none; position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--deep); color: #fff; cursor: pointer; transition: background .2s, transform .12s; }
+  .seq__pause[hidden] { display: none; }
+  .seq__pause::after { content: ''; position: absolute; inset: -4px; }   /* 44 px to tap */
+  .seq__pause:hover { background: var(--lagoon); }
+  .seq__pause svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .seq__pause .off, .seq__pause.is-paused .on { display: none; }
+  .seq__pause.is-paused .off { display: inline; fill: currentColor; }
+
+  .hero__down { position: absolute; left: max(var(--gutter), calc((100% - var(--page)) / 2)); bottom: 1.6rem; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--deep); transition: background .2s, color .2s, transform .12s; }
+  .hero__down:hover { background: var(--deep); color: #fff; }
+  .hero__down svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out 2.4s 4; }
+  @keyframes nudge { 50% { transform: translateY(5px); } }
+
+  /* ---------- movement ---------- */
+  .sheet, .band { view-timeline: --win block; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* sections: tied to the scrolling itself. Each one slides up and widens; the one it covers falls behind and fades */
+    @supports (animation-timeline: view()) {
+      :is(.sheet, .win)::before, :is(.sheet, .win)::after { animation: arrive cubic-bezier(.35, .35, .5, 1) both; animation-timeline: --win; animation-range: entry 0px entry min(76vh, 100%); }
+      .band:not(.contact) > .wrap { animation: leave linear both; animation-timeline: --win; animation-range: exit 0% exit 100%; }
+      .contact__fish { animation: swim cubic-bezier(.3, .5, .5, 1) both; animation-timeline: --win; animation-range: entry 0% entry 100%; }
+    }
+    /* browsers that cannot do that: each section slides in once, when it is reached */
+    .win::before, .win::after { transition: translate 1.1s var(--glide), scale 1.1s var(--glide); }
+    .win.is-low::before, .win.is-low::after { translate: 0 var(--less, var(--slide)); scale: var(--narrow) 1; }
+
+    /* what is inside arrives once, as you reach it (the script adds these classes). Words rise */
+    .wait { opacity: 0; transform: translateY(var(--rise)); }
+    .wait.is-in { opacity: 1; transform: none; transition: opacity .7s ease var(--late, 0s), transform 1.1s var(--glide) var(--late, 0s); }
+    .logos li { --rise: 24px; }
+
+    /* where a picture, a line and words belong together, they follow each other */
+    :is(.field li, .project, .tree li, .rows li, .why > div).wait { opacity: 1; transform: none; }
+    :is(.project, .tree li, .rows li, .why > div).wait > :is(h3, p, .project__text), .field .wait figcaption { opacity: 0; transform: translateY(calc(var(--rise) * .7)); }
+    :is(.project, .tree li, .rows li, .why > div).is-in > :is(h3, p, .project__text), .field .is-in figcaption { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--late, 0s) + .16s), transform 1.1s var(--glide) calc(var(--late, 0s) + .16s); }
+    .tree li.wait { opacity: 0; } .tree li.wait.is-in { opacity: 1; transition: opacity .6s ease var(--late, 0s); }
+
+    /* lines are drawn from the left */
+    :is(.rows li, .why > div).wait::before { scale: 0 1; }
+    :is(.rows li, .why > div).is-in::before { scale: 1; transition: scale 1.2s var(--glide) var(--late, 0s); }
+
+    /* pictures open like a window while the photo inside settles */
+    :is(.frame, .shot).wait, .wait :is(.frame, .project__pic, .tree__tip) { opacity: 0; transform: translateY(var(--rise)); clip-path: inset(26% 18% round 30px); }
+    :is(.frame, .shot).wait > img, .wait :is(.frame, .project__pic) > * { scale: 1.3; }
+    :is(.frame, .shot).wait.is-in, .wait.is-in :is(.frame, .project__pic, .tree__tip) { opacity: 1; transform: none; clip-path: inset(0 round var(--radius)); transition: opacity .3s ease var(--late, 0s), transform 1.2s var(--glide) var(--late, 0s), clip-path 1.2s var(--glide) var(--late, 0s); }
+    :is(.frame, .shot).wait.is-in > img, .wait.is-in :is(.frame, .project__pic) > * { scale: 1; transition: scale 1.6s var(--glide) var(--late, 0s); }
+    /* the update cards rise and grow a little, then the drawing on each one swims in */
+    .news .wait { scale: .92; } .news .wait.is-in { scale: 1; transition: opacity .6s ease var(--late, 0s), transform 1.1s var(--glide) var(--late, 0s), scale 1.1s var(--glide) var(--late, 0s); }
+    .news .wait svg { opacity: 0; translate: 90px 0; }
+    .news .wait.is-in svg { opacity: 1; translate: 0 0; transition: opacity .7s ease calc(var(--late, 0s) + .15s), translate 1.6s var(--glide) calc(var(--late, 0s) + .15s); }
+    .field .wait.is-in .frame { clip-path: inset(-50px round 50px); }      /* room for its shadow */
+  }
+  @keyframes arrive { from { translate: 0 var(--less, var(--slide)); scale: var(--narrow) 1; } }
+  @keyframes leave { 60% { opacity: 1; } to { translate: 0 calc(var(--pad) * .9); opacity: .3; } }      /* less than the space under the words, so none get covered */
+  @keyframes swim { from { translate: 36% 0; } }
+
+  /* ---------- photo strip ---------- */
+  .field { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .field ul { max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); display: grid; gap: 14px; grid-template-columns: 142fr 80fr 136fr 80fr 162fr; }
+  .frame { display: block; overflow: hidden; border-radius: var(--radius); }
+  .field .frame { box-shadow: 0 14px 30px -14px rgba(6, 65, 77, .45); }
+  .field img { width: 100%; height: auto; }
+  .field figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
+
+  /* ---------- sections ---------- */
+  .band { --own: var(--paper); --pad: clamp(4rem, 7.6vw, 6.75rem); padding-block: var(--pad); }
+  .foam { --own: var(--foam); }
+  .deep { --own: var(--deep); color: #fff; }
+  .win { background: var(--over); }      /* behind its rounded corners: the colour of the section before */
+  .after-paper { --over: var(--paper); } .after-foam { --over: var(--foam); } .after-deep { --over: var(--deep); }
+  .title--long { max-width: 24em; }
+  .title { font-size: clamp(1.95rem, 3.7vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.018em; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; }
+  .link { display: inline-block; padding-block: .55rem; font-weight: 600; color: var(--lagoon); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .link:hover { text-decoration-color: var(--lagoon); }
+  .cv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
+  .cv__date { color: var(--ink-soft); }
+
+  /* about */
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+  .about__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%; }
+  .about .title { margin-bottom: 1.6rem; }
+  .about p, .rows p, .project p { text-wrap: pretty; }
+  .about p { max-width: 36em; }
+  .about p + p { margin-top: 1.1rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2rem; margin-top: 2.2rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+  .facts dt { font-size: .9375rem; color: var(--ink-soft); }
+  .facts dd { font-weight: 500; line-height: 1.45; }
+  .logos { display: flex; align-items: center; justify-content: space-between; max-width: 34rem; margin: clamp(1.25rem, 2.2vw, 1.85rem) auto 0; }
+  .logos li { flex: 0 1 var(--w); }
+  .logos img { display: block; width: 100%; height: auto; }
+
+  /* education: a line from school to school, with the semester abroad as a side branch */
+  .path { --logo: 82px; --w: 3px; --main: 41px; margin: 0; padding: 0; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+  .path li { position: relative; padding-right: 1.75rem; }
+  .path li::before { content: ''; position: absolute; top: calc(var(--main) - var(--w) / 2); left: calc(var(--logo) + 14px); right: 14px; height: var(--w); border-radius: 9px; background: var(--water); transform-origin: 0 0; }
+  .path li:has(+ .path__side)::before { right: -1px; }
+  .path__logo { position: relative; z-index: 1; display: block; width: var(--logo); height: var(--logo); padding: 3px; border-radius: 19px; background: #fff; }
+  .path__text { margin-top: 1.35rem; }
+  .path__when { font-size: .9375rem; font-weight: 500; color: var(--water); }
+  .path h3 { margin: .3rem 0 .4rem; font-size: clamp(1.3rem, 1.85vw, 1.55rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance; }
+  .path__where { font-size: .9375rem; color: #CBE8E6; }
+  .path .path__side { --logo: 66px; --loop: 136px; padding-top: 76px; }
+  .path .path__side::before { left: 0; }
+  .path__side::after { content: ''; position: absolute; left: 0; top: calc(var(--main) - var(--w) / 2); width: var(--loop); height: calc(76px + 33px - var(--main) + var(--w)); border: var(--w) solid var(--water); border-top: 0; border-radius: 0 0 28px 28px; }
+  .path__side .path__logo { margin-left: calc((var(--loop) - var(--logo)) / 2); border-radius: 16px; box-shadow: 0 0 0 8px var(--deep); }
+  .path .path__now::before { right: 0; background: linear-gradient(90deg, var(--yellow), rgba(255, 201, 63, 0)); }
+  .path__now .path__logo { background: var(--yellow); }
+  .path__now .path__when { color: var(--yellow); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .path li::before { transition: transform .45s cubic-bezier(.4, 0, .3, 1) calc(var(--late, 0s) + .1s); }
+    .path__side::after { transition: opacity .5s ease calc(var(--late, 0s) + .1s); }
+    .path__logo { transition: transform .6s cubic-bezier(.3, 1.45, .5, 1) var(--late, 0s), opacity .25s ease var(--late, 0s); }
+    .path__text { transition: transform .8s cubic-bezier(.2, .7, .2, 1) calc(var(--late, 0s) + .1s), opacity .6s ease calc(var(--late, 0s) + .1s); }
+    .path .is-ahead::before { transform: scale(0, 1); } .path .is-ahead::after { opacity: 0; }
+    .is-ahead .path__logo { opacity: 0; transform: scale(.55); } .is-ahead .path__text { opacity: 0; transform: translateY(16px); }
+  }
+
+  /* news and publications */
+  .rows { margin-top: clamp(1.5rem, 3vw, 2.4rem); }
+  .rows li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: .15rem clamp(1.5rem, 4vw, 4rem); position: relative; padding: calc(1.2rem + 1px) 0 1.2rem; }
+  .rows li::before, .why > div::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); transform-origin: 0 0; }
+  .rows li > p:last-child { max-width: 38em; }
+  .rows__key { font-weight: 600; color: var(--lagoon); }
+  .rows__key time { display: inline-block; min-width: 6.2rem; color: var(--ink); }
+  /* recent updates: colour cards, newest first. If the last row would have a gap, the newest card widens to fill it */
+  .news { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .news li { --tint: var(--paper); --mark: var(--water-soft); position: relative; overflow: hidden; min-height: 372px; padding: 1.35rem 1.4rem 9rem; border-radius: 20px; background: var(--tint); }
+  .news .yellow { --tint: color-mix(in srgb, var(--yellow) 74%, white); --mark: color-mix(in srgb, var(--yellow) 78%, var(--coral)); }
+  .news .coral { --tint: color-mix(in srgb, var(--coral) 66%, white); --mark: color-mix(in srgb, var(--coral) 94%, white); }
+  .news .water { --tint: color-mix(in srgb, var(--water) 76%, white); --mark: color-mix(in srgb, var(--water) 50%, var(--teal)); }
+  .news .deep { --tint: var(--deep); --mark: var(--lagoon); color: #fff; }
+  .news__when { font-size: .9375rem; font-weight: 600; }
+  .news h3 { margin: .1rem 0 .55rem; font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+  .news li > :is(h3, p) { position: relative; z-index: 1; text-wrap: pretty; }
+  .news svg { position: absolute; right: -22px; bottom: 16px; width: 232px; height: 130px; fill: var(--mark); }
+  .news .cut { fill: var(--tint); } .news .line { fill: none; stroke: var(--tint); stroke-width: 2; stroke-linecap: round; } .news .ring { fill: none; stroke: var(--mark); stroke-width: 13; stroke-linecap: round; } .news .thin { stroke-width: 11; } .news .thick { stroke-width: 4; }
+  .news .stands { bottom: 0; }
+  @media (min-width: 1200px) { .news li:first-child:nth-last-child(4n + 3) { grid-column: span 2; } .news li:first-child:nth-last-child(4n + 2) { grid-column: span 3; } .news li:first-child:nth-last-child(4n + 1) { grid-column: 1 / -1; } }
+  .rows a { color: var(--lagoon); font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .rows a:hover { text-decoration-color: var(--lagoon); }
+
+  /* honors, side by side: an entry with a description (honors__long) is two columns wide, which fills every row */
+  .honors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(2.1rem, 3.4vw, 3rem) clamp(1.35rem, 2.4vw, 2.25rem); margin-top: clamp(1.7rem, 3vw, 2.5rem); }
+  .honors__long { grid-column: span 2; }
+  .honors__when { font-weight: 600; color: var(--lagoon); }
+  .honors h3 { margin: .1rem 0 .3rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+  .honors p { max-width: 34em; text-wrap: pretty; text-wrap: balance; }
+  .honors__at, .honors__more { color: var(--ink-soft); }
+  .honors__more { margin-top: .7rem; }
+
+  /* research: the questions, the approach and why they matter */
+  .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 3.4vw, 3.25rem); margin-top: clamp(1.9rem, 3.5vw, 3rem); }
+  .why > div { position: relative; padding-top: calc(1.1rem + 3px); }
+  .why > div::before { height: 3px; background: var(--lagoon); }
+  .why h3 { margin-bottom: .5rem; font-size: clamp(1.3rem, 1.85vw, 1.55rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+  .why p { max-width: 36em; text-wrap: pretty; }
+  .why + .tree { margin-top: clamp(2.75rem, 5.5vw, 4.5rem); }
+
+  /* three themes at the tips of a tree */
+  .tree {
+    --x: clamp(84px, 13vw, 176px);                      /* width of the branches */
+    --a: calc(var(--x) * .30); --b: calc(var(--x) * .66);   /* where the two splits sit */
+    --tip: 50%; --w: 3px; --c: linear-gradient(var(--lagoon) 0 0) no-repeat;
+    display: grid; grid-auto-rows: 1fr; margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .tree li {
+    display: grid; grid-template-columns: clamp(130px, 17vw, 220px) minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(1.5rem, 3.2vw, 3rem); align-items: center;
+    padding: .7rem 0 .7rem calc(var(--x) + 14px);
+  }
+  .tree li:nth-child(1) { --tile: color-mix(in srgb, var(--yellow) 74%, white); background: var(--c) var(--a) var(--tip) / calc(var(--x) - var(--a)) var(--w), var(--c) var(--a) 100% / var(--w) calc(100% - var(--tip)); }
+  .tree li:nth-child(2) { --tile: color-mix(in srgb, var(--coral) 66%, white); background: var(--c) 0 25% / var(--a) var(--w), var(--c) var(--a) 0 / var(--w) 100%, var(--c) var(--a) 100% / calc(var(--b) - var(--a)) var(--w), var(--c) var(--b) 100% / var(--w) calc(100% - var(--tip)), var(--c) var(--b) var(--tip) / calc(var(--x) - var(--b)) var(--w); }
+  .tree li:nth-child(3) { --tile: color-mix(in srgb, var(--water) 76%, white); background: var(--c) var(--b) 0 / var(--w) var(--tip), var(--c) var(--b) var(--tip) / calc(var(--x) - var(--b)) var(--w); }
+  .tree li + li { margin-top: -1px; }                    /* rows overlap by a hair so the trunk has no gap */
+  .tree__tip { display: block; width: 100%; border-radius: var(--radius); background: var(--tile); fill: var(--deep); }
+  .tree__tip .cut { fill: var(--tile); }
+  .tree__tip .line { stroke: var(--tile); stroke-linejoin: round; } .tree__tip .none { fill: none; }
+  .tree h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+  .tree p { max-width: 33em; text-wrap: pretty; }
+
+  /* projects: picture and words straight on the page, in two alternating widths */
+  .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.25rem, 4.4vw, 3.75rem) clamp(1.25rem, 2.4vw, 2rem); margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .project { grid-column: span 5; display: flex; flex-direction: column; }
+  .project:nth-child(4n + 1), .project:nth-child(4n) { grid-column: span 7; }
+  .project__pic { height: clamp(230px, 32vw, 450px); overflow: hidden; border-radius: var(--radius); background: var(--water-soft); }
+  /* the first picture is a figure and is shown whole; beside it, on a computer, the next one gets the same height */
+  .project__pic--figure { height: auto; aspect-ratio: 2000 / 1060; }
+  .projects { --g: clamp(1.25rem, 2.4vw, 2rem); --figure: calc(((min(var(--page), 100vw - 2 * var(--gutter)) - 11 * var(--g)) * 7 / 12 + 6 * var(--g)) * .53); }
+  @media (min-width: 901px) { .project:nth-child(-n + 2) .project__pic { height: var(--figure); aspect-ratio: auto; } }
+  .project__credit { margin-top: .6rem; font-size: .875rem; color: var(--ink-soft); } .project__credit a { display: inline-block; padding-block: .45rem; }
+  .project__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .project:has(.link):hover .project__pic img { transform: scale(1.03); }
+  .project__text { padding-top: 1.15rem; }
+  .project__meta { font-size: .9375rem; color: var(--ink-soft); }
+  .project h3 { margin: .25rem 0 .5rem; font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+  .project p { max-width: 34em; }
+  .project .link { margin-top: .35rem; }
+
+  /* photography */
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 19vw, 262px); grid-auto-flow: dense; gap: 14px; margin-top: clamp(2rem, 4vw, 3rem); }
+  .shot { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: #0A5361; color: #fff; text-decoration: none; }
+  .shot.tall, .shot.big { grid-row: span 2; } .shot.wide, .shot.big { grid-column: span 2; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .shot:hover img, .shot:focus-visible img { transform: scale(1.045); }
+  .shot__cap { position: absolute; inset: auto 0 0; padding: 3.6rem 1.6rem 1.45rem; background: linear-gradient(transparent, rgba(3, 32, 39, .72) 3.3rem, rgba(3, 32, 39, .88)); font-size: .9375rem; line-height: 1.35; opacity: 0; transition: opacity .3s; }
+  .shot__cap b, .viewer b { display: block; font-weight: 600; }
+  .shot:hover .shot__cap, .shot:focus-visible .shot__cap { opacity: 1; }
+  /* viewfinder corners */
+  .shot::after {
+    content: ''; position: absolute; inset: 12px; pointer-events: none; opacity: 0; transform: scale(1.03); transition: opacity .3s, transform .3s;
+    --h: linear-gradient(#fff 0 0) no-repeat; --l: 18px; --t: 2px;
+    background: var(--h) 0 0 / var(--l) var(--t), var(--h) 0 0 / var(--t) var(--l), var(--h) 100% 0 / var(--l) var(--t), var(--h) 100% 0 / var(--t) var(--l),
+      var(--h) 0 100% / var(--l) var(--t), var(--h) 0 100% / var(--t) var(--l), var(--h) 100% 100% / var(--l) var(--t), var(--h) 100% 100% / var(--t) var(--l);
+  }
+  .shot:hover::after, .shot:focus-visible::after { opacity: 1; transform: none; }
+
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #04303A; color: #fff; overflow: hidden; }
+  .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .viewer img { width: 100%; height: 100%; object-fit: contain; padding: clamp(.75rem, 3vw, 2.5rem) clamp(.75rem, 7vw, 6rem) .5rem; }
+  #viewerNum { white-space: nowrap; }
+  .viewer__bar { display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: .5rem clamp(1rem, 7vw, 6rem) 1.5rem; }
+  .viewer__btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); cursor: pointer; transition: background .2s; }
+  .viewer__btn:hover { background: var(--yellow); }
+  .viewer__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .viewer__btn[data-go="-1"] { left: 1rem; top: calc(50% - 24px); } .viewer__btn[data-go="1"] { right: 1rem; top: calc(50% - 24px); } .viewer__btn[data-close] { right: 1rem; top: 1rem; }
+
+  /* contact */
+  .contact { --less: min(var(--slide), 60px); overflow-x: clip; }      /* the last section moves less, so the page does not grow below the footer */
+  .contact::before { inset: 0 0 -2px; border-radius: var(--round) var(--round) 0 0; background: linear-gradient(100deg, var(--water-soft), var(--water) 70%) var(--water); }
+  .contact::after { background: none; }
+  .contact .title { font-size: clamp(2.8rem, 7.4vw, 5.6rem); font-weight: 600; letter-spacing: -.028em; line-height: 1; }
+  .contact__mail { display: inline-flex; align-items: center; min-height: 56px; margin: 1.8rem 0 2.2rem; padding: 0 1.75rem; border-radius: 99px; background: var(--yellow); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 600; text-decoration: none; transition: background .2s, color .2s, transform .12s; }
+  .contact__mail:hover { background: var(--deep); color: #fff; }
+  .social { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  .social a { display: inline-block; padding-block: .55rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: rgba(8, 49, 58, .35); text-underline-offset: 5px; }
+  .social a:hover { text-decoration-color: var(--ink); }
+  .contact__fish { position: absolute; right: max(-2rem, calc((100% - var(--page)) / 2 - 4rem)); top: 50%; width: min(46%, 620px); transform: translateY(-50%); fill: var(--lagoon); opacity: .32; pointer-events: none; }
+  .contact .wrap { position: relative; z-index: 1; }
+
+  .footer { background: var(--deep); color: #CBE8E6; font-size: .9375rem; }
+  .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding-block: .9rem; }
+  .footer p, .footer a { padding-block: .65rem; }
+  .footer a:hover { color: #fff; }
+
+  /* ---------- smaller screens ---------- */
+  @media (max-width: 1080px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: inline-flex; align-items: center; }
+  }
+  /* phones and upright tablets: the helix lies below the words */
+  @media (max-width: 900px), (max-width: 1200px) and (orientation: portrait) {
+    .hero--still, .no-js .hero { background: linear-gradient(to top, rgba(243, 251, 250, 0) 26%, #F3FBFA 42%), url(images/opening-still.jpg) 82% 100% / auto 54% no-repeat #F3FBFA; }
+    .hero { --beside: 0; align-items: start; padding-block: calc(var(--nav) + clamp(.6rem, 3svh, 2.5rem)) 0; }
+    .hero__role { text-wrap: balance; }
+    .hero h1 { margin: clamp(.4rem, 1.4svh, .9rem) 0 clamp(.7rem, 2svh, 1.4rem); font-size: clamp(2.5rem, min(12vw, 8.6svh), 5rem); }
+    .hero__lead { font-size: clamp(1.0625rem, min(4.6vw, 3svh), 1.75rem); }
+    .hero__go { margin-top: clamp(1rem, 2.8svh, 1.9rem); }
+    .seq { left: var(--gutter); right: auto; max-width: calc(100% - 2 * var(--gutter)); bottom: 3.6rem; }
+    .hero__down { left: 50%; bottom: .45rem; width: 44px; height: 44px; margin-left: -22px; box-shadow: none; }
+  }
+  /* short laptop windows: a little smaller, so the opening still fits */
+  @media (min-width: 901px) and (max-height: 47rem) {
+    .hero h1 { margin: .6rem 0 .9rem; font-size: clamp(2.6rem, min(6vw, 9.6svh), 5rem); }
+    .hero__lead { font-size: clamp(1.15rem, min(2.05vw, 3.9svh), 1.7rem); }
+    .hero__sub { margin-top: .75rem; } .hero__go { margin-top: 1.25rem; }
+  }
+  @media (min-width: 901px) and (max-width: 1200px) { .about__photo { aspect-ratio: 2 / 3; } }   /* a taller photo beside the longer column of text */
+  @media (min-width: 901px) and (max-width: 1199px) {
+    .honors p { font-size: .9375rem; }
+    .news { grid-template-columns: repeat(3, minmax(0, 1fr)); } .news li:first-child:nth-last-child(3n + 2) { grid-column: span 2; } .news li:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .honors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .honors__long { grid-column: auto; } .honors h3 { font-size: 1.3rem; }
+    .why { grid-template-columns: minmax(0, 1fr); }
+    .why > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 0 2rem; }
+    :root { --nav: 64px; }
+    .field ul { display: flex; gap: 12px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: .5rem; scrollbar-width: none; }
+    .field ul::-webkit-scrollbar { display: none; }
+    .field li { flex: none; scroll-snap-align: start; width: min-content; }
+    .field img { width: auto; height: 220px; max-width: none; }
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .about__photo { aspect-ratio: 1; object-position: 50% 22%; }
+    /* the line runs down the side instead */
+    .path { --logo: 66px; --main: 33px; display: block; }
+    .path li { display: grid; grid-template-columns: var(--logo) minmax(0, 1fr); gap: 0 1.25rem; align-items: start; padding: 0 0 2.4rem; }
+    .path li::before { top: calc(var(--logo) + 12px); bottom: 12px; left: calc(var(--main) - var(--w) / 2); right: auto; width: var(--w); height: auto; }
+    .path li:has(+ .path__side)::before { bottom: -1px; right: auto; }
+    .path__text { margin-top: -.2rem; }
+    .path__logo { border-radius: 17px; }
+    .path .path__side { --logo: 58px; padding: 20px 0 2.6rem 56px; }
+    .path .path__side::before { left: calc(var(--main) - var(--w) / 2); top: 0; }
+    .path__side::after { left: calc(var(--main) - var(--w) / 2); top: 0; width: 54px; height: 96px; border: var(--w) solid var(--water); border-left: 0; border-radius: 0 28px 28px 0; }
+    .path__side .path__logo { margin-left: 0; border-radius: 15px; box-shadow: 0 0 0 6px var(--deep); }
+    .path .path__now { padding-bottom: .5rem; }
+    .path .path__now::before { right: auto; bottom: 0; background: linear-gradient(var(--yellow), rgba(255, 201, 63, 0)); }
+    .path .is-ahead::before { transform: scale(1, 0); }
+    .tree li { grid-template-columns: 150px minmax(0, 1fr); gap: .35rem 1.5rem; }
+    .tree__tip { grid-row: 1 / 3; } .tree h3 { align-self: end; } .tree p { align-self: start; }
+    .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } .news li { min-height: 330px; }
+    .project { grid-column: span 6; } .project:nth-child(4n + 1), .project:nth-child(4n) { grid-column: 1 / -1; } .project:nth-child(4n) .project__pic { height: 46vw; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; gap: 10px; }
+    .contact__fish { width: 62%; opacity: .2; right: -4rem; top: 30%; }
+  }
+  @media (min-width: 641px) and (max-width: 900px) { .news li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 640px) {
+    /* the update cards sit side by side and are swiped */
+    .news { display: flex; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .news::-webkit-scrollbar { display: none; }
+    .news li { flex: 0 0 min(78vw, 310px); scroll-snap-align: start; }
+    .honors { grid-template-columns: minmax(0, 1fr); row-gap: 1.7rem; }
+    .honors li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: baseline; } .honors li > * { grid-column: 1 / -1; }
+    .honors h3 { grid-area: 1 / 1; margin: 0 0 .2rem; font-size: 1.15rem; } .honors .honors__when { grid-area: 1 / 2; font-size: .9375rem; } .honors__more { margin-top: .4rem; }
+    .rows li, .why > div { grid-template-columns: minmax(0, 1fr); }
+    .project, .project:nth-child(4n + 1), .project:nth-child(4n) { grid-column: 1 / -1; }
+    /* the tree stands beside each picture instead of the middle of the row */
+    .tree { --x: 40px; --tip: 64px; grid-auto-rows: auto; }
+    .tree li { grid-template-columns: minmax(0, 1fr); padding: 0 0 2.2rem calc(var(--x) + 10px); }
+    .tree li:last-child { padding-bottom: 0; }
+    .tree__tip { grid-row: auto; width: auto; height: 128px; justify-self: start; } .tree h3 { margin-top: .8rem; }
+    .hero__role { font-size: .9375rem; line-height: 1.45; }
+    .seq { right: var(--gutter); gap: .5rem; }
+    .seq__row { gap: 1px; padding: .5rem; font-size: .75rem; }
+    .seq__row i { flex: 1 1 0; height: 19px; border-radius: 2px; }
+    .seq__row span { display: none; }
+    .viewer__btn[data-go] { top: auto; bottom: 1rem; }
+    .viewer__btn[data-go="-1"] { left: auto; right: 4.4rem; }
+    .viewer__bar { padding-right: 8.2rem; }
+  }
+  /* a phone held sideways: words on the left, helix on the right */
+  @media (max-width: 1000px) and (max-height: 30rem) and (orientation: landscape) {
+    .hero { --least: 17.5rem; --beside: 1; align-items: center; padding-block: calc(var(--nav) + .1rem) .9rem; }
+    .hero__copy { max-width: 25.5rem; }
+    .hero__role { font-size: .875rem; white-space: nowrap; }
+    .hero h1 { margin: .15rem 0 .35rem; font-size: clamp(1.7rem, 9.5svh, 2.5rem); white-space: nowrap; }
+    .hero__lead { font-size: clamp(.9375rem, 5.1svh, 1.125rem); }
+    .hero__go { margin-top: .65rem; } .hero__go .btn { min-height: 44px; padding-inline: 1.1rem; font-size: .9375rem; }
+    .hero .hero__sub, .hero .hero__down { display: none; }
+    .hero .seq { left: auto; right: var(--gutter); bottom: 1rem; }
+    .seq__row { gap: 1px; padding: .4rem; font-size: .6875rem; } .seq__row i { width: 11px; height: 17px; border-radius: 2px; } .seq__row span { display: none; }
+    .hero--still, .no-js .hero { background: #F3FBFA url(images/opening-still.jpg) 100% 50% / cover no-repeat; }
+  }
+  @media (max-width: 800px) and (max-height: 30rem) and (orientation: landscape) { .hero__role { white-space: normal; } .hero .seq__row { display: none; } }
+  /* small phone screens: keep the opening to what fits */
+  @media (max-width: 640px) and (max-height: 45rem) { .hero__sub { display: none; } }
+  @media (max-width: 900px) and (max-height: 38rem) and (min-height: 30.01rem), (max-width: 640px) and (max-height: 38rem) { .hero__down { display: none; } .seq { bottom: 1rem; } }
+  @media (hover: none) { .shot__cap { padding: 1.9rem .85rem .6rem; background: linear-gradient(transparent, rgba(3, 32, 39, .72) 1.75rem, rgba(3, 32, 39, .84)); opacity: 1; } .shot:not(.big, .wide) .shot__cap span { display: none; } .shot::after { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="nav" id="siteNav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="nav__mark"><img src="images/signature.png" width="740" height="150" alt="Kostas Andriotis"></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#photography">Photography</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact" class="nav__cta">Contact</a>
+    </nav>
+    <button class="nav__toggle" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" inert>
+  <button class="menu__close" id="menuClose" type="button">Close</button>
+  <nav aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#photography">Photography</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- the opening fills the first screen and stays put while the page slides up over it -->
+  <section class="hero" id="opening">
+    <canvas class="hero__scene" id="scene" role="img" aria-label="A rotating DNA double helix in sunlit water, with butterflyfishes swimming behind it"></canvas>
+    <div class="wrap">
+      <div class="hero__copy" id="heroCopy">
+        <p class="hero__role">PhD Student · Evolutionary biology and genetics · Yale University</p>
+        <h1 translate="no">Konstantinos Andriotis</h1>
+        <p class="hero__lead">I use genetic and genomic approaches to study how species form and where one ends and another begins.</p>
+        <p class="hero__sub">This work helps explain how biodiversity builds up over time and can guide conservation decisions.</p>
+        <p class="hero__go"><a class="btn" href="#research">See my research</a></p>
+      </div>
+    </div>
+    <div class="seq" id="seq">
+      <div class="seq__row" role="img" translate="no" aria-label="5 prime, TCAACCAACCACAAAGACATTGGCAC, 3 prime"><span>5′</span><i class="T">T</i><i class="C">C</i><i class="A">A</i><i class="A">A</i><i class="C">C</i><i class="C">C</i><i class="A">A</i><i class="A">A</i><i class="C">C</i><i class="C">C</i><i class="A">A</i><i class="C">C</i><i class="A">A</i><i class="A">A</i><i class="A">A</i><i class="G">G</i><i class="A">A</i><i class="C">C</i><i class="A">A</i><i class="T">T</i><i class="T">T</i><i class="G">G</i><i class="G">G</i><i class="C">C</i><i class="A">A</i><i class="C">C</i><span>3′</span></div>
+      <button class="seq__pause" id="pause" type="button" aria-label="Pause animation" title="Pause animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5v14M16 5v14"/><path class="off" d="M8 5l11 7-11 7z"/></svg></button>
+    </div>
+    <a class="hero__down" id="down" href="#content" aria-label="Scroll down to the rest of the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  </section>
+
+  <div class="sheet" id="content">
+
+  <section class="field" aria-label="In the field">
+    <ul>
+      <li><figure><span class="frame"><img src="images/field-salamander.jpg" width="1000" height="704" alt="Holding out a small stream salamander in front of a dripping, moss-covered rock face, with a headlamp on"></span><figcaption>With a stream salamander, Morgan County, Tennessee</figcaption></figure></li>
+      <li><figure><span class="frame"><img src="images/field-boat.jpg" width="640" height="800" alt="Standing in the bow of a small boat, scanning a tidal creek with binoculars"></span><figcaption>Near McClellanville, South Carolina</figcaption></figure></li>
+      <li><figure><span class="frame"><img src="images/field-hammerhead.jpg" width="1000" height="735" alt="Standing waist-deep in a marsh creek and holding a young hammerhead shark"></span><figcaption>A young hammerhead, Kiawah Island, South Carolina</figcaption></figure></li>
+      <li><figure><span class="frame"><img src="images/field-sydney.jpg" width="640" height="800" alt="Checking field equipment on a pole in coastal bushland"></span><figcaption>North Head, Sydney, Australia</figcaption></figure></li>
+      <li><figure><span class="frame"><img src="images/field-crew.jpg" width="1100" height="679" alt="A field crew gathered on the mudflat beside kayaks, hauling a net from a tidal creek"></span><figcaption>The terrapin survey crew, Kiawah Island, South Carolina</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <div class="band">
+    <div class="wrap about">
+      <div>
+        <div class="frame"><img class="about__photo" src="images/portrait.jpg" width="1000" height="1500" loading="lazy" decoding="async" alt="Konstantinos Andriotis photographing a small fish specimen against a portable lightbox during fieldwork"></div>
+        <!-- department, lab and museum: --w is the width of each logo as a share of the photo's -->
+        <ul class="logos" role="list" aria-label="Affiliations">
+          <li style="--w: 22%"><img src="images/logos/yale-eeb.png" width="448" height="448" loading="lazy" decoding="async" alt="Yale Ecology &amp; Evolutionary Biology"></li>
+          <li style="--w: 43%"><img src="images/logos/near-lab.png" width="514" height="286" loading="lazy" decoding="async" alt="Near Lab, Yale Ecology and Evolutionary Biology"></li>
+          <li style="--w: 24%"><img src="images/logos/yale-peabody-museum.png" width="453" height="274" loading="lazy" decoding="async" alt="Yale Peabody Museum"></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="title">Overview</h2>
+        <p>I’m a PhD student in the Department of Ecology &amp; Evolutionary Biology at Yale, working with Professor <span translate="no">Thomas Near</span> on the phylogenomics and speciation of fishes. Before Yale, I did my undergrad in Biology at the University of the South (Sewanee), where fieldwork on salamanders, terrapins, and frogs pulled me into evolutionary biology in the first place, with additional research experience in Australia along the way.</p>
+        <p>Outside the dissertation, I have been part of the TA team for Yale’s ichthyology, shark biology and introductory biology courses and help curate the fish collections at the Peabody Museum. I am also a Graduate Affiliate for Saybrook College, Vice President of External Partnerships for the Yale Graduate Student Consulting Club, and a member of the Yale Water Polo Team.</p>
+        <dl class="facts">
+          <div><dt>Based at</dt><dd>Dept. of Ecology &amp; Evolutionary Biology, Yale University</dd></div>
+          <div><dt>Advisor</dt><dd><span translate="no">Thomas J. Near</span></dd></div>
+          <div><dt>Started</dt><dd>2025 — present</dd></div>
+          <div><dt>Currently</dt><dd>Speciation and lineage diversification in butterflyfishes</dd></div>
+        </dl>
+      </div>
+    </div>
+    </div>
+
+    <!-- the schools, oldest first -->
+    <div class="band deep win after-paper" id="education">
+      <div class="wrap">
+        <h2 class="title">Education</h2>
+        <ol class="path" role="list">
+          <li>
+            <img class="path__logo" src="images/schools/american-farm-school.png" width="192" height="192" loading="lazy" decoding="async" alt="">
+            <div class="path__text">
+              <p class="path__when"><time datetime="2018-09">Sep 2018</time> – <time datetime="2021-06">Jun 2021</time></p>
+              <h3 translate="no">American Farm School</h3>
+              <p>High school diploma</p>
+              <p class="path__where">Thessaloniki, Greece</p>
+            </div>
+          </li>
+          <li>
+            <img class="path__logo" src="images/schools/university-of-the-south.png" width="192" height="192" loading="lazy" decoding="async" alt="">
+            <div class="path__text">
+              <p class="path__when"><time datetime="2021-08">Aug 2021</time> – <time datetime="2025-05">May 2025</time></p>
+              <h3 translate="no">The University of the South</h3>
+              <p>BS, Biology (Honors)&nbsp;– Integrative&nbsp;Biology</p>
+              <p class="path__where">Sewanee, Tennessee</p>
+            </div>
+          </li>
+          <li class="path__side">
+            <img class="path__logo" src="images/schools/university-of-sydney.png" width="192" height="192" loading="lazy" decoding="async" alt="">
+            <div class="path__text">
+              <p class="path__when"><time datetime="2023-02">Feb</time> – <time datetime="2023-07">Jul 2023</time></p>
+              <h3 translate="no">University of Sydney</h3>
+              <p>Undergraduate semester abroad, Biology</p>
+              <p class="path__where">Sydney, Australia</p>
+            </div>
+          </li>
+          <li class="path__now">
+            <img class="path__logo" src="images/schools/yale.png" width="192" height="192" loading="lazy" decoding="async" alt="">
+            <div class="path__text">
+              <p class="path__when"><time datetime="2025-08">Aug 2025</time> – <time datetime="2031-05">May 2031</time> <span class="nb">(expected)</span></p>
+              <h3 translate="no">Yale University</h3>
+              <p>PhD, Ecology and Evolutionary Biology</p>
+              <p class="path__where">New Haven, Connecticut</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band foam win after-deep" id="news">
+    <div class="wrap">
+      <h2 class="title">Recent updates</h2>
+      <ul class="news">
+        <li class="yellow"><p class="news__when"><time datetime="2027-01">Jan 2027</time></p><h3>Leadership</h3><p>Selected as Vice President of External Partnerships for the Yale Graduate Student Consulting Club, building partnerships with consulting firms, alumni, and Yale organizations.</p><svg viewBox="0 0 214 150" aria-hidden="true"><path d="M54 48h126a13 13 0 0 1 13 13v68a13 13 0 0 1-13 13H54a13 13 0 0 1-13-13V61a13 13 0 0 1 13-13Z"/><path class="ring thin" d="M89 48V34a11 11 0 0 1 11-11h34a11 11 0 0 1 11 11v14"/><path class="line thick" d="M43 92h61M130 92h61M108 81h18a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-18a4 4 0 0 1-4-4V85a4 4 0 0 1 4-4Z"/></svg></li>
+        <li class="coral"><p class="news__when"><time datetime="2026-11">Nov 2026</time></p><h3>Talk</h3><p>Presented “Phylogenomic insights into allopatric diversification in the Bandfin Darter species complex” at the Southeastern Fishes Council Annual Meeting in Jackson, Mississippi.</p><svg viewBox="0 0 214 90" aria-hidden="true"><use href="#fish-darter"/><path class="line" d="M50 51C52.5 49.6 56.2 46.8 60 45.5C63.8 44.2 68.8 43.4 73 43.5C77.2 43.6 82.2 44.7 85 46C87.8 47.3 89.8 49.5 90 51.5C90.2 53.5 88.5 56.3 86 58C83.5 59.7 79 61.2 75 61.5C71 61.8 66.2 61.8 62 60C57.8 58.2 53 53.2 50 51Z"/><circle class="cut" cx="21" cy="44" r="2.7"/></svg></li>
+        <li class="water"><p class="news__when"><time datetime="2026-10">Oct 2026</time></p><h3>Service</h3><p>Named a Graduate Affiliate of Saybrook College, mentoring undergraduates and building community within the college.</p><svg class="stands" viewBox="0 0 214 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M44 150V56l7-26 7 26v7h9v-8h12v8h11v-8h14v8h11v-8h12v8h9v-7l7-26 7 26v38l14-18 14 18h12l14-18 14 18h30v56Z"/><path class="cut" d="M69 128V94q0-11 10-19 10 8 10 19v34ZM105 128V94q0-11 10-19 10 8 10 19v34ZM158 132v-12q0-6 6-10 6 4 6 10v12ZM186 132v-12q0-6 6-10 6 4 6 10v12Z"/></svg></li>
+        <li class="deep"><p class="news__when"><time datetime="2026-08">Aug 2026</time></p><h3>Fieldwork</h3><p>Summer collections of freshwater fishes across the Black Warrior River system (AL) and the Clinch and Holston Rivers (VA).</p><svg viewBox="0 0 214 110" aria-hidden="true"><path class="ring" d="M-10 24q28-22 56 0t56 0t56 0t56 0t56 0"/><path class="ring" d="M-10 56q28-22 56 0t56 0t56 0t56 0t56 0"/><path class="ring" d="M-10 88q28-22 56 0t56 0t56 0t56 0t56 0"/></svg></li>
+        <li class="coral"><p class="news__when"><time datetime="2026-06">Jun 2026</time></p><h3>Talk</h3><p>Presented “Patterns of speciation and lineage diversification in butterflyfishes” at the ASN/SSB/SSE Evolution meeting.</p><svg viewBox="2 8 214 150" aria-hidden="true"><use href="#fish-chaetodon"/><circle class="cut" cx="46" cy="79" r="3.4"/></svg></li>
+        <li class="water"><p class="news__when"><time datetime="2026">2026</time></p><h3>Teaching</h3><p>Teaching assistant for Ichthyology and The Biology of Sharks and Their Relatives (lecture &amp; lab) at Yale.</p><svg viewBox="0 0 242 106" aria-hidden="true"><use href="#fish-shark"/><path class="line" d="M60 44Q57.4 50 58 56M65.5 43Q62.9 50 63.5 57M71 42.5Q68.4 50 69 57.5M76.5 42.5Q73.9 50 74.5 57.5M82 43Q79.4 50 80 57"/><circle class="cut" cx="25" cy="46" r="2.3"/></svg></li>
+        <li><p class="news__when"><time datetime="2025">2025</time></p><h3>Publication</h3><p>Co-authored a paper on the geographic distribution of the Birmingham Darter in the Bulletin of the Peabody Museum of Natural History.</p><svg viewBox="0 0 214 90" aria-hidden="true"><use href="#fish-darter"/><path class="line" d="M50 51C52.5 49.6 56.2 46.8 60 45.5C63.8 44.2 68.8 43.4 73 43.5C77.2 43.6 82.2 44.7 85 46C87.8 47.3 89.8 49.5 90 51.5C90.2 53.5 88.5 56.3 86 58C83.5 59.7 79 61.2 75 61.5C71 61.8 66.2 61.8 62 60C57.8 58.2 53 53.2 50 51Z"/><circle class="cut" cx="21" cy="44" r="2.7"/></svg></li>
+        <li class="yellow"><p class="news__when"><time datetime="2025-08">Aug 2025</time></p><h3>Award</h3><p>Began the PhD at Yale as a Gruber Science Fellow, with an Enders Research Grant funding first-summer fieldwork.</p><svg viewBox="0 0 214 150" aria-hidden="true"><path d="M84 84 66 146l24-9 14 13 12-46 12 46 14-13 24 9-18-62Z"/><circle cx="116" cy="58" r="50"/><circle class="line" cx="116" cy="58" r="36"/></svg></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band win after-foam" id="research">
+    <div class="wrap">
+      <h2 class="title title--long">Broadly, I’m interested in how and why new species form — and how that shows up differently across vertebrate lineages.</h2>
+      <!-- the longer version of the words in the opening -->
+      <div class="why">
+        <div>
+          <h3>Questions</h3>
+          <p>How do populations become isolated from one another? When have they diverged enough to be separate species? And why do some lineages diversify more than others?</p>
+        </div>
+        <div>
+          <h3>Approach</h3>
+          <p>I use genetic and genomic data from within and between species to see how populations are connected, how species are related and when lineages split. I then compare those patterns with geography, habitat and body form.</p>
+        </div>
+        <div>
+          <h3>Why it matters</h3>
+          <p>A species that has not been recognized can decline without anyone noticing. Defining species clearly, and measuring how isolated and how genetically diverse their populations are, gives conservation agencies better information to act on. The same results help explain how biodiversity builds up over time.</p>
+        </div>
+      </div>
+      <!-- a real tree: butterflyfishes branch off first, then salamanders and terrapins part ways -->
+      <ul class="tree">
+        <li>
+          <svg class="tree__tip" viewBox="0 0 220 170" role="img" aria-label="A butterflyfish"><use href="#fish-chaetodon"/><circle class="cut" cx="46" cy="79" r="3.4"/></svg>
+          <h3>Fish Systematics &amp; Phylogenomics</h3>
+          <p>My dissertation work with the <span translate="no">Near Lab</span> uses genomic data to resolve speciation and lineage diversification in butterflyfishes and darters.</p>
+        </li>
+        <li>
+          <svg class="tree__tip" viewBox="0 0 220 170" role="img" aria-label="A salamander, seen from above"><path d="M190.8 8.0C193.2 8.1 202.1 8.4 204.9 8.6C207.6 8.9 206.7 9.1 207.2 9.5C207.8 10.0 208.1 10.6 208.1 11.2C208.2 11.8 207.9 12.6 207.5 13.1C207.1 13.5 207.6 13.9 205.8 14.0C204.1 14.2 200.2 13.8 197.1 14.1C194.0 14.4 190.0 14.7 187.4 15.6C184.8 16.4 183.0 17.9 181.6 19.2C180.2 20.4 179.7 21.6 179.2 22.8C178.7 24.1 178.5 25.2 178.7 26.7C178.9 28.2 178.8 29.0 180.3 31.6C181.8 34.1 185.9 39.4 187.6 42.2C189.4 45.1 190.0 46.5 190.8 48.5C191.6 50.5 192.2 52.4 192.6 54.3C193.0 56.3 193.4 57.8 193.2 60.2C193.0 62.5 192.6 65.9 191.4 68.4C190.3 70.9 188.0 73.4 186.4 75.2C184.9 77.0 184.3 77.7 182.1 79.3C179.9 80.9 176.0 83.3 173.2 84.8C170.4 86.4 166.6 87.8 165.1 88.7C163.6 89.6 164.0 89.7 164.1 90.2C164.2 90.8 164.5 91.5 165.6 92.0C166.7 92.4 169.7 92.4 170.9 93.0C172.2 93.6 172.0 95.0 173.1 95.8C174.1 96.7 175.4 96.0 177.2 98.1C179.1 100.3 182.7 105.0 184.1 108.7C185.5 112.3 185.6 117.7 185.8 119.8C186.0 121.9 185.8 120.5 185.2 121.1C184.6 121.6 183.1 121.6 182.0 123.2C180.9 124.8 179.4 129.4 178.4 130.9C177.5 132.4 176.8 132.1 176.3 132.2C175.7 132.4 175.1 132.7 175.0 131.8C174.9 130.9 175.9 127.8 175.7 126.6C175.5 125.4 175.1 124.8 173.8 124.5C172.6 124.1 170.0 124.1 168.0 124.4C166.0 124.7 163.0 126.1 161.7 126.3C160.5 126.4 160.4 126.9 160.5 125.6C160.6 124.2 161.1 119.7 162.4 118.0C163.7 116.3 166.8 116.1 168.0 115.4C169.2 114.8 169.2 114.7 169.5 114.0C169.8 113.3 170.1 112.0 169.8 111.1C169.6 110.2 169.1 109.2 168.0 108.4C166.9 107.7 167.0 107.2 163.2 106.7C159.4 106.3 148.6 105.7 145.2 105.7C141.8 105.8 144.3 105.5 142.8 106.8C141.3 108.0 138.0 111.6 136.0 113.2C134.0 114.9 135.4 114.2 130.7 116.8C125.9 119.5 111.5 126.8 107.5 129.2C103.4 131.5 106.7 129.5 106.5 131.0C106.3 132.4 106.8 134.4 106.2 137.8C105.7 141.1 104.6 147.0 103.1 150.8C101.6 154.7 98.3 159.0 97.0 160.6C95.7 162.2 95.9 160.9 95.4 160.3C95.0 159.8 94.7 157.9 94.4 157.2C94.0 156.6 95.3 156.2 93.3 156.4C91.4 156.6 84.7 158.2 82.7 158.5C80.7 158.8 81.7 158.4 81.4 158.2C81.1 158.0 80.8 157.6 80.9 157.2C81.1 156.7 81.3 155.9 82.3 155.4C83.2 154.9 85.6 154.7 86.6 154.3C87.5 153.9 87.9 153.8 88.1 153.2C88.2 152.6 88.1 151.7 87.5 151.0C86.8 150.2 84.6 149.3 84.1 148.6C83.5 148.0 83.9 147.6 84.3 147.2C84.7 146.9 85.1 146.6 86.6 146.5C88.0 146.4 91.8 147.1 93.3 146.6C94.7 146.0 94.9 144.1 95.3 143.1C95.7 142.0 95.8 140.9 95.7 140.2C95.6 139.4 95.3 138.9 94.7 138.7C94.2 138.4 96.8 137.4 92.4 138.5C87.9 139.7 73.8 143.6 68.1 145.6C62.5 147.5 61.6 148.3 58.4 150.2C55.3 152.2 51.4 155.7 49.2 157.2C47.0 158.7 48.3 158.3 45.3 159.1C42.3 159.9 35.1 161.5 31.3 162.0C27.4 162.5 24.2 162.2 22.1 162.0C20.0 161.8 19.7 161.5 18.7 161.1C17.6 160.6 16.7 160.1 15.8 159.3C14.8 158.5 13.5 157.2 12.8 156.2C12.2 155.2 11.8 155.0 11.9 153.3C12.0 151.6 12.4 148.3 13.3 146.0C14.2 143.7 16.3 141.1 17.1 139.2C17.9 137.3 17.6 135.7 18.1 134.4C18.6 133.0 19.0 131.9 19.9 131.0C20.8 130.0 21.5 129.3 23.5 128.6C25.6 127.9 30.4 127.4 32.2 126.6C34.1 125.8 31.5 125.2 34.7 123.9C38.0 122.6 47.0 120.6 51.6 118.8C56.2 116.9 60.2 114.2 62.3 112.9C64.4 111.5 63.3 112.6 64.3 110.6C65.3 108.6 67.0 103.1 68.3 100.9C69.6 98.7 70.9 98.0 72.0 97.2C73.1 96.3 74.0 95.9 74.9 95.6C75.8 95.3 76.6 95.1 77.3 95.3C78.0 95.4 78.5 95.7 79.1 96.5C79.8 97.4 80.7 99.0 81.1 100.4C81.5 101.8 81.2 103.8 81.4 104.8C81.7 105.8 82.0 106.0 82.7 106.3C83.4 106.6 84.2 106.9 85.6 106.4C87.0 106.0 89.8 104.4 90.9 103.6C92.0 102.8 92.0 102.5 92.2 101.9C92.3 101.3 92.1 100.5 91.7 100.0C91.2 99.5 90.5 99.1 89.5 98.8C88.4 98.5 86.0 98.5 85.3 98.3C84.6 98.0 84.5 97.6 85.0 97.2C85.6 96.8 86.8 96.2 88.5 95.9C90.2 95.7 93.4 96.0 95.3 95.7C97.1 95.4 98.4 94.8 99.6 94.0C100.9 93.1 100.7 93.4 102.6 90.7C104.6 88.0 109.4 80.1 111.2 77.6C113.0 75.2 112.2 76.3 113.2 76.0C114.3 75.8 115.3 75.3 117.6 76.1C119.8 76.9 124.7 79.8 126.8 80.6C128.9 81.4 126.2 82.0 130.2 80.9C134.2 79.7 146.2 75.2 150.6 73.8C154.9 72.4 153.2 73.6 156.4 72.7C159.5 71.8 165.6 70.0 169.5 68.4C173.4 66.8 177.4 64.7 179.7 63.2C181.9 61.8 182.3 61.3 182.8 59.7C183.3 58.0 184.4 57.7 182.8 53.4C181.1 49.0 174.6 38.5 172.9 33.5C171.2 28.5 172.2 26.1 172.6 23.3C172.9 20.6 173.8 18.8 174.9 17.0C176.1 15.2 177.6 13.6 179.2 12.4C180.8 11.2 182.7 10.4 184.5 9.7C186.4 9.0 189.3 8.4 190.3 8.1C191.4 7.8 188.4 7.9 190.8 8.0Z"/><circle class="cut" cx="39" cy="154.2" r="2.4"/></svg>
+          <h3>Population Genetics &amp; Phylogeography</h3>
+          <p>Earlier work compared population structure and connectivity in two <span class="nb">co-occurring</span> stream salamanders across the Cumberland Plateau.</p>
+        </li>
+        <li>
+          <svg class="tree__tip" viewBox="0 0 220 170" role="img" aria-label="A diamondback terrapin, seen from above"><path d="M78.6 120.0C74.5 120.8 74.6 130.0 71.8 134.9C68.9 139.8 64.0 146.6 61.5 149.4C59.0 152.2 56.9 150.8 56.8 151.8C56.7 152.7 60.7 153.8 60.9 155.1C61.1 156.4 57.8 158.8 58.2 159.6C58.7 160.5 62.5 159.2 63.5 160.2C64.4 161.1 62.9 164.9 63.7 165.4C64.5 165.9 67.1 162.7 68.4 163.1C69.7 163.4 70.4 167.4 71.4 167.4C72.3 167.3 72.8 163.3 74.1 162.8C75.3 162.4 78.2 165.4 78.9 164.8C79.7 164.3 77.5 163.1 78.7 159.6C80.0 156.0 83.5 148.4 86.4 143.6C89.3 138.7 97.4 134.3 96.1 130.4C94.8 126.5 82.6 119.3 78.6 120.0Z M65.4 77.0C61.6 78.7 56.5 71.0 51.4 68.5C46.4 66.0 38.5 63.2 34.8 62.2C31.2 61.3 30.2 63.6 29.6 62.9C29.0 62.2 31.7 59.1 31.2 57.9C30.6 56.7 26.6 56.5 26.4 55.6C26.3 54.7 30.2 53.5 30.4 52.2C30.7 50.9 27.3 48.6 27.7 47.7C28.1 46.9 32.0 48.1 32.9 47.1C33.8 46.1 32.2 42.3 33.0 41.8C33.8 41.3 36.5 44.4 37.8 44.1C39.0 43.7 39.7 39.7 40.7 39.7C41.6 39.7 40.4 41.9 43.5 44.2C46.5 46.4 53.6 50.7 58.8 53.2C63.9 55.6 73.1 54.6 74.2 58.6C75.3 62.6 69.2 75.4 65.4 77.0Z M153.2 113.9C154.1 118.1 163.2 116.6 168.1 118.8C173.1 121.1 179.9 125.3 182.9 127.5C185.9 129.7 184.9 132.0 186.0 132.0C187.0 132.1 187.8 128.0 189.2 127.6C190.6 127.3 193.3 130.3 194.2 129.8C195.1 129.2 193.6 125.4 194.5 124.3C195.5 123.3 199.4 124.4 199.9 123.4C200.3 122.5 197.0 120.1 197.2 118.7C197.4 117.3 201.4 116.0 201.2 115.0C201.1 114.0 197.0 113.8 196.4 112.5C195.8 111.2 198.5 108.0 197.8 107.2C197.1 106.4 195.9 108.6 192.4 107.7C188.8 106.8 181.1 104.1 176.3 101.7C171.4 99.3 166.8 91.2 163.0 93.3C159.2 95.3 152.4 109.6 153.2 113.9Z M130.8 40.4C129.1 36.4 137.5 32.6 140.3 28.0C143.2 23.3 146.5 16.0 147.7 12.5C149.0 9.0 146.9 7.6 147.8 7.0C148.6 6.4 151.5 9.3 152.9 8.9C154.2 8.4 154.8 4.3 155.8 4.3C156.9 4.3 157.8 8.3 159.1 8.6C160.5 9.0 163.2 5.9 164.1 6.4C165.0 6.9 163.6 10.8 164.5 11.8C165.5 12.9 169.5 11.7 169.9 12.6C170.4 13.6 167.1 16.0 167.3 17.4C167.6 18.8 171.5 20.0 171.4 21.0C171.3 22.1 169.1 20.9 166.7 23.7C164.2 26.4 159.4 32.9 156.7 37.6C154.0 42.4 154.7 51.5 150.4 52.0C146.1 52.5 132.4 44.4 130.8 40.4Z M62.0 90.1C58.7 87.4 52.6 94.3 48.9 95.1C45.1 96.0 42.7 94.8 39.5 95.4C36.4 96.0 32.7 97.0 30.1 98.8C27.5 100.5 25.1 103.5 23.9 105.9C22.8 108.4 22.4 111.3 23.1 113.5C23.8 115.7 25.7 117.9 28.0 119.3C30.4 120.7 34.0 121.7 37.1 121.7C40.3 121.7 43.9 120.5 46.8 119.3C49.8 118.1 51.1 115.6 54.7 114.3C58.3 112.9 67.2 115.2 68.4 111.1C69.6 107.1 65.2 92.8 62.0 90.1Z M164.8 63.9C166.2 61.8 173.0 62.8 177.0 62.8C181.0 62.8 185.9 63.4 188.8 63.9C191.8 64.4 194.8 65.0 194.6 65.7C194.5 66.5 190.9 67.2 188.1 68.3C185.3 69.4 181.2 71.3 177.9 72.4C174.6 73.6 170.5 76.8 168.3 75.4C166.1 73.9 163.3 66.0 164.8 63.9Z"/><path class="line" stroke-width="3.5" d="M172.3 67.9C173.2 70.7 173.9 73.8 174.3 76.6C174.8 79.3 174.9 81.8 174.9 84.3C174.9 86.8 174.6 89.3 174.1 91.6C173.7 94.0 173.0 96.3 172.1 98.6C171.3 100.8 170.2 103.0 168.9 105.0C167.7 107.1 166.2 109.1 164.5 110.9C162.9 112.8 161.1 114.6 159.1 116.3C157.1 117.9 154.9 119.5 152.6 120.9C150.2 122.3 147.7 123.7 145.1 124.9C142.4 126.1 139.7 127.1 136.7 128.2C133.6 129.2 130.1 130.2 126.7 130.9C123.4 131.7 119.8 132.5 116.6 132.9C113.3 133.4 110.4 133.6 107.4 133.7C104.4 133.9 101.5 133.8 98.7 133.6C95.8 133.5 93.1 133.1 90.5 132.7C87.8 132.2 85.2 131.6 82.8 130.9C80.4 130.2 78.0 129.4 75.9 128.4C73.7 127.4 71.6 126.3 69.7 125.1C67.7 123.9 66.0 122.6 64.3 121.1C62.7 119.7 61.2 118.1 59.9 116.4C58.6 114.7 57.4 113.0 56.4 111.0C55.4 108.9 54.4 106.5 53.7 104.1C53.0 101.8 52.4 99.2 52.1 97.0C51.8 94.7 51.8 92.6 51.9 90.5C52.1 88.3 52.5 86.2 53.0 84.1C53.5 82.0 54.3 79.9 55.2 77.8C56.1 75.7 57.2 73.7 58.5 71.6C59.8 69.6 61.2 67.6 62.9 65.6C64.5 63.7 66.3 61.8 68.2 59.9C70.1 58.1 72.2 56.2 74.5 54.5C76.7 52.8 79.1 51.1 81.6 49.6C84.2 48.0 86.8 46.5 89.7 45.1C92.7 43.7 96.0 42.3 99.3 41.1C102.5 39.8 106.0 38.7 109.1 37.8C112.2 36.9 115.0 36.3 117.9 35.8C120.7 35.3 123.5 35.0 126.3 34.9C129.0 34.8 131.7 34.9 134.3 35.2C136.9 35.4 139.4 35.9 141.8 36.5C144.2 37.1 146.5 38.0 148.7 39.0C150.9 40.0 153.0 41.2 155.0 42.5C157.0 43.9 158.8 45.4 160.5 47.1C162.3 48.9 163.8 50.7 165.3 52.8C166.7 54.9 168.0 57.0 169.1 59.5C170.3 62.0 171.4 65.0 172.3 67.9Z"/><path class="line none" stroke-width="1.7" d="M63.5 91.7L77.3 85.4L87.0 76.2L100.2 78.4L110.9 68.9L125.1 70.8L135.1 62.5L146.4 65.3L157.2 63.1 M68.8 108.9L83.7 106.5L96.9 108.7L106.7 99.4L120.8 101.4L131.5 91.8L144.5 93.1L152.3 84.5L162.5 80.3 M63.5 91.7L68.8 108.9 M157.2 63.1L162.5 80.3 M77.3 85.4L83.7 106.5 M100.2 78.4L106.7 99.4 M125.1 70.8L131.5 91.8 M146.4 65.3L152.3 84.5 M87.0 76.2L82.2 60.8 M110.9 68.9L102.0 50.0 M135.1 62.5L130.0 45.3 M96.9 108.7L101.5 124.1 M120.8 101.4L124.0 122.0 M144.5 93.1L149.9 110.2 M160.4 71.5C161.1 73.8 161.7 76.3 162.1 78.5C162.4 80.7 162.5 82.6 162.5 84.6C162.5 86.6 162.3 88.6 161.9 90.5C161.5 92.4 161.0 94.3 160.3 96.0C159.6 97.8 158.7 99.6 157.7 101.2C156.7 102.9 155.5 104.5 154.2 106.0C152.9 107.5 151.5 108.9 149.9 110.2C148.3 111.5 146.5 112.8 144.7 113.9C142.8 115.1 140.8 116.1 138.7 117.1C136.6 118.1 134.4 118.9 131.9 119.7C129.5 120.5 126.7 121.3 124.0 122.0C121.3 122.6 118.4 123.2 115.8 123.5C113.3 123.9 110.9 124.1 108.5 124.2C106.1 124.3 103.8 124.3 101.5 124.1C99.3 124.0 97.1 123.7 95.0 123.3C92.8 123.0 90.8 122.5 88.9 121.9C86.9 121.4 85.0 120.7 83.3 119.9C81.5 119.1 79.9 118.3 78.3 117.3C76.8 116.3 75.4 115.3 74.1 114.1C72.8 113.0 71.6 111.7 70.5 110.4C69.5 109.0 68.5 107.6 67.7 106.0C66.9 104.3 66.1 102.4 65.6 100.5C65.0 98.6 64.5 96.6 64.3 94.8C64.1 92.9 64.0 91.3 64.2 89.6C64.3 87.8 64.6 86.2 65.0 84.5C65.4 82.8 66.0 81.1 66.8 79.4C67.5 77.8 68.4 76.1 69.4 74.5C70.4 72.9 71.6 71.3 72.9 69.7C74.2 68.1 75.6 66.6 77.2 65.1C78.7 63.6 80.4 62.2 82.2 60.8C84.0 59.4 85.9 58.1 87.9 56.9C89.9 55.6 92.0 54.4 94.4 53.3C96.7 52.2 99.4 51.0 102.0 50.0C104.6 49.1 107.4 48.2 109.8 47.5C112.3 46.8 114.6 46.2 116.9 45.9C119.2 45.5 121.4 45.2 123.6 45.1C125.8 45.1 128.0 45.1 130.0 45.3C132.1 45.5 134.1 45.9 136.0 46.4C138.0 46.9 139.8 47.6 141.6 48.4C143.3 49.2 145.0 50.1 146.6 51.2C148.2 52.3 149.7 53.5 151.0 54.9C152.4 56.3 153.7 57.8 154.8 59.4C156.0 61.1 157.0 62.8 157.9 64.8C158.8 66.8 159.7 69.2 160.4 71.5Z M162.0 77.9L174.2 75.9 M162.2 89.1L174.4 89.8 M158.9 99.1L170.4 102.4 M152.5 107.8L162.4 113.2 M143.2 114.8L150.8 122.0 M131.3 119.9L135.9 128.4 M116.5 123.4L117.3 132.8 M103.2 124.2L100.8 133.7 M91.3 122.6L85.9 131.8 M81.1 118.9L73.2 127.1 M73.1 113.2L63.1 120.0 M67.5 105.6L56.2 110.5 M64.4 95.2L52.2 97.5 M64.7 85.7L52.6 85.7 M68.2 76.5L57.0 74.2 M74.6 67.8L65.0 63.2 M83.6 59.8L76.2 53.2 M94.9 53.0L90.4 44.8 M109.2 47.6L108.3 38.0 M122.0 45.2L124.2 35.1 M133.6 45.8L138.7 35.8 M143.7 49.5L151.4 40.3 M152.0 56.0L161.8 48.5 M158.1 65.3L169.4 60.1"/><path class="line none" stroke-width=".9" d="M84.3 88.8L89.4 84.0L96.3 85.1L99.6 96.1L94.5 100.9L87.7 99.7Z M107.7 81.6L113.3 76.7L120.7 77.7L124.0 88.6L118.5 93.6L111.1 92.6Z M131.8 74.3L137.0 70.0L142.9 71.4L146.0 81.4L141.9 85.9L135.2 85.2Z M91.4 70.6L98.2 71.8L103.8 66.8L99.2 57.0L95.2 58.7L88.9 62.6Z M115.3 63.3L122.6 64.3L127.9 60.0L125.2 51.0L118.4 51.3L110.6 53.5Z M71.2 82.8L77.2 81.0L82.2 76.2L79.7 68.2L74.9 72.8Z M138.9 60.1L144.8 61.6L150.4 60.4L144.9 54.2L136.3 51.2Z M103.7 110.8L108.7 106.0L116.1 107.0L117.7 117.7L113.5 118.6L106.1 118.9Z M127.6 103.6L133.1 98.6L139.9 99.3L142.7 108.2L136.9 111.7L129.2 114.3Z M80.1 112.0L86.1 110.2L93.0 111.4L95.4 119.4L88.8 118.2Z M149.0 93.0L153.0 88.5L158.4 86.3L157.2 94.5L151.8 101.9Z"/></svg>
+          <h3>Ecology &amp; Conservation</h3>
+          <p>Long-running field studies of diamondback terrapins and frog development, asking how habitat and disturbance shape population outcomes.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band foam win after-paper" id="projects">
+    <div class="wrap">
+      <h2 class="title">Selected work</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project__pic project__pic--figure"><img src="images/project-butterflyfishes.webp" width="2000" height="1060" loading="lazy" decoding="async" alt="Illustration of butterflyfishes feeding on a reef: Chaetodon trifasciatus on hard corals, C. citrinellus on soft corals and C. lineolatus near small invertebrates. Four panels show the intramandibular joint, tooth shape, gut elongation and biting with the jaws protruded."></div>
+          <div class="project__text">
+            <span class="project__meta">2026–2027 · PhD Dissertation Chapter, <span translate="no">Near Lab</span></span>
+            <h3>Speciation in Butterflyfishes</h3>
+            <p>Using genomic data to reconstruct patterns of speciation and lineage diversification across butterflyfishes, presented at the 2026 ASN/SSB/SSE Evolution meeting.</p>
+            <a href="https://doi.org/10.64898/2026.11.09.765357" class="link">View project<span class="sr">: Speciation in Butterflyfishes</span></a>
+            <p class="project__credit">Illustrations by <a href="https://www.lifesciencestudios.com/">Julia Johnson, Life Science Studios</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__pic"><img src="images/project-terrapins.jpg" width="1100" height="932" loading="lazy" decoding="async" alt="Holding a diamondback terrapin on the mudflat at Kiawah Island, with the net and field crew behind"></div>
+          <div class="project__text">
+            <span class="project__meta">2021–2025 · Long-term field monitoring</span>
+            <h3>Kiawah Island Terrapin Survey</h3>
+            <p>Contributed to a 40-year bi-annual survey of diamondback terrapins, and led a manuscript on the frequency and ecological effects of barnacle fouling.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__pic"><img src="images/project-dusky-salamander.jpg" width="1100" height="932" loading="lazy" decoding="async" alt="A dusky salamander looking up from a sunlit rock on the Cumberland Plateau"></div>
+          <div class="project__text">
+            <span class="project__meta">2024–2025 · Undergraduate thesis → Paper</span>
+            <h3>Cumberland Plateau Salamander Phylogeography</h3>
+            <p>Compared population connectivity and structure in two <span class="nb">co-occurring</span> stream salamanders, including the federally-proposed Cumberland Dusky Salamander.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__pic"><img src="images/project-frogs.jpg" width="1152" height="720" loading="lazy" decoding="async" alt="Aerial view of rows of blue experimental tanks beside a pond at Sewanee"></div>
+          <div class="project__text">
+            <span class="project__meta">2022 · Research fellowship</span>
+            <h3>Phenotypic Plasticity &amp; Frog Development</h3>
+            <p>Designed and ran a water-manipulation experiment tracking growth in more than 400 metamorphosed frogs, published in Herpetological Conservation and Biology.</p>
+            <a href="https://www.herpconbio.org/Volume_19/Issue_1/Andriotis_etal_2024.pdf" class="link">View project<span class="sr">: Phenotypic Plasticity &amp; Frog Development</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep win after-foam" id="photography">
+    <div class="wrap">
+      <h2 class="title">Some pictures from the field</h2>
+      <div class="gallery" id="gallery">
+        <a class="shot big" href="images/gallery/red-eft-large.jpg"><img src="images/gallery/red-eft.jpg" width="1400" height="1187" loading="lazy" decoding="async" alt="A bright orange red eft crossing a moss-covered rock"><span class="shot__cap"><b>Red eft, the land stage of the eastern newt</b><span>Cumberland Plateau, Tennessee</span></span></a>
+        <a class="shot tall" href="images/gallery/slimy-salamander-large.jpg"><img src="images/gallery/slimy-salamander.jpg" width="620" height="1000" loading="lazy" decoding="async" alt="A black salamander with white flecks curled in a rock crevice"><span class="shot__cap"><b>Slimy salamander</b></span></a>
+        <a class="shot tall" href="images/gallery/ozone-falls-large.jpg"><img src="images/gallery/ozone-falls.jpg" width="620" height="1000" loading="lazy" decoding="async" alt="A tall waterfall dropping from a sandstone rim into a green pool"><span class="shot__cap"><b>Ozone Falls</b><span>Cumberland County, Tennessee</span></span></a>
+        <a class="shot wide" href="images/gallery/marsh-sunset-large.jpg"><img src="images/gallery/marsh-sunset.jpg" width="1240" height="698" loading="lazy" decoding="async" alt="Aerial view of a tidal creek winding through salt marsh toward the setting sun"><span class="shot__cap"><b>Salt marsh at sunset</b><span>Kiawah Island, South Carolina</span></span></a>
+        <a class="shot" href="images/gallery/box-turtle-large.jpg"><img src="images/gallery/box-turtle.jpg" width="760" height="633" loading="lazy" decoding="async" alt="A box turtle with an orange-marked shell held in one hand"><span class="shot__cap"><b>Eastern box turtle</b><span>Sewanee, Tennessee</span></span></a>
+        <a class="shot" href="images/gallery/echidna-large.jpg"><img src="images/gallery/echidna.jpg" width="800" height="678" loading="lazy" decoding="async" alt="An echidna walking through short grass under a cloudy blue sky"><span class="shot__cap"><b>Short-beaked echidna</b><span>North Head, Sydney</span></span></a>
+        <a class="shot" href="images/gallery/koala-large.jpg"><img src="images/gallery/koala.jpg" width="800" height="678" loading="lazy" decoding="async" alt="A koala asleep against a tree trunk"><span class="shot__cap"><b>Koala</b><span>Sydney, Australia</span></span></a>
+        <a class="shot" href="images/gallery/wombat-large.jpg"><img src="images/gallery/wombat.jpg" width="760" height="633" loading="lazy" decoding="async" alt="A wombat grazing in open grassland under a deep blue sky"><span class="shot__cap"><b>Wombat</b><span>Maria Island, Tasmania</span></span></a>
+        <a class="shot wide" href="images/gallery/ghost-crab-large.jpg"><img src="images/gallery/ghost-crab.jpg" width="1240" height="620" loading="lazy" decoding="async" alt="A pale ghost crab held up in torchlight on a beach at night"><span class="shot__cap"><b>Atlantic ghost crab</b><span>Kiawah Island, South Carolina</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="band win after-deep">
+    <div class="wrap">
+      <div class="head"><h2 class="title">Publications &amp; talks</h2><p class="cv"><a href="#" class="link">Full CV (PDF)</a> <span class="cv__date">Updated: <time datetime="2027-01">January 2027</time></span></p></div>
+      <ul class="rows">
+        <li><p class="rows__key">Preprint</p><p translate="no"><strong>Andriotis, K.</strong>, Hodge, J.&nbsp;R., Brownstein, C.&nbsp;D., Alfaro, M.&nbsp;E., Wainwright, P.&nbsp;C., &amp; Near, T.&nbsp;J. (2026). <a href="https://doi.org/10.64898/2026.11.09.765357">A coral-linked adaptive radiation in butterflyfishes</a>. <em>bioRxiv</em>.</p></li>
+        <li><p class="rows__key">Published</p><p translate="no">Brownstein, C.&nbsp;D., <strong>Andriotis, K.</strong>, Haynes, C.&nbsp;B., Sturm, N.&nbsp;D., Kuhajda, B.&nbsp;R., &amp; Near, T.&nbsp;J. (2025). <a href="https://bioone.org/journals/bulletin-of-the-peabody-museum-of-natural-history/volume-67/issue-1/014.067.0103/Geographic-Distribution-of-the-Birmingham-Darter-Etheostoma-birminghamense/10.3374/014.067.0103.full">Geographic distribution of the Birmingham Darter <em>Etheostoma birminghamense</em></a>. <em>Bulletin of the Peabody Museum of Natural History</em>, 67(1), 59–67.</p></li>
+        <li><p class="rows__key">Under review</p><p translate="no"><strong>Andriotis, K.</strong>, Zigler, K., &amp; Cecala, K.&nbsp;K. Comparative phylogeography and population structure of two <span class="nb">co-occurring</span> stream salamanders with distinct habitat requirements on the Cumberland Plateau. <em>Journal of Herpetology</em>.</p></li>
+        <li><p class="rows__key">Accepted</p><p translate="no"><strong>Andriotis, K.</strong>, Cecala, K., Hagen, C., &amp; Gibbons, W. Frequency of barnacle fouling on <em>Malaclemys terrapin</em> has declined through time at Kiawah Island, South Carolina. <em>Herpetological Review</em>.</p></li>
+        <li><p class="rows__key">Published</p><p translate="no"><strong>Andriotis, K.</strong>, Fouts, K.&nbsp;L., &amp; Cecala, K.&nbsp;K. (2024). <a href="https://www.herpconbio.org/Volume_19/Issue_1/Andriotis_etal_2024.pdf">Effects of hydrologic variability on the development of <em>Lithobates sphenocephalus</em></a>. <em>Herpetological Conservation and Biology</em>, 19(1), 63–72.</p></li>
+      </ul>
+    </div>
+    </div>
+
+    <!-- honors, newest first: class="honors__long" makes an entry with a description twice as wide -->
+    <div class="band foam win after-paper" id="honors">
+    <div class="wrap">
+      <h2 class="title">Honors</h2>
+      <ul class="honors" role="list">
+        <li>
+          <p class="honors__when"><time datetime="2026-11">Nov 2026</time></p>
+          <h3>Sigma Xi</h3>
+          <p>Scientific Research Honor Society</p>
+          <p class="honors__at">Yale University</p>
+        </li>
+        <li class="honors__long">
+          <p class="honors__when"><time datetime="2025-08">Aug 2025</time></p>
+          <h3>Gruber Science Fellowship</h3>
+          <p class="honors__at">Yale University</p>
+          <p class="honors__more">Most prestigious award offered to incoming science students by the Graduate School, in recognition of outstanding potential as a scholar.</p>
+        </li>
+        <li class="honors__long">
+          <p class="honors__when"><time datetime="2025-05">May 2025</time></p>
+          <h3>Dean’s Scholar Award</h3>
+          <p class="honors__at">University of the South</p>
+          <p class="honors__more">Recognized at commencement for exceptional academic achievement, pursuit of advanced scholarly challenges, public scholarship, and contributions to the university’s intellectual life.</p>
+        </li>
+        <li>
+          <p class="honors__when"><time datetime="2025-05">May 2025</time></p>
+          <h3>Pi Sigma Alpha</h3>
+          <p>National Political Science Honor Society</p>
+        </li>
+        <li>
+          <p class="honors__when"><time datetime="2025-04">Apr 2025</time></p>
+          <h3>Omicron Delta Kappa</h3>
+          <p>National Leadership Society</p>
+        </li>
+        <li>
+          <p class="honors__when">2022–2025</p>
+          <h3>Order of the Gown</h3>
+          <p>Academic honor society</p>
+          <p class="honors__at">University of the South</p>
+        </li>
+        <li>
+          <p class="honors__when">2021–2025</p>
+          <h3>Dean’s List</h3>
+          <p>Every semester</p>
+          <p class="honors__at">University of the South</p>
+        </li>
+        <li>
+          <p class="honors__when">2021–2025</p>
+          <h3>Global Scholar</h3>
+          <p>Academic full scholarship</p>
+          <p class="honors__at">University of the South</p>
+        </li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="band contact win after-foam" id="contact">
+    <svg class="contact__fish" viewBox="0 0 620 400" aria-hidden="true">
+      <use href="#fish-chaetodon" transform="translate(20 20) scale(1.25)"/>
+      <use href="#fish-chaetodon" transform="translate(300 96) scale(1.05)"/>
+      <use href="#fish-heniochus" transform="translate(120 236) scale(.9)"/>
+    </svg>
+    <div class="wrap">
+      <h2 class="title">Reach out</h2>
+      <a href="mailto:kostas.andriotis@yale.edu" class="contact__mail" translate="no">kostas.andriotis@yale.edu</a>
+      <ul class="social">
+        <li><a href="https://scholar.google.com/citations?user=FGbS77sAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/kostas-andriotis/">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/kostasbiology/">Instagram</a></li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Konstantinos Andriotis. Yale University.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <img id="viewerImg" alt="">
+  <div class="viewer__bar"><p id="viewerCap"></p><p id="viewerNum"></p></div>
+  <button class="viewer__btn" type="button" data-go="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="viewer__btn" type="button" data-go="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="viewer__btn" type="button" data-close aria-label="Close photo viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<!-- butterflyfish shapes, used in the water, on the project card and in Contact -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="fish-chaetodon" d="M14 91 C22 87 30 81 37 72 C43 63 50 53 60 45 C66 40 71 36 76 33 L79 26 L84 29 L89 20 L94 24 L100 15 L105 20 L111 13 L116 18 C132 15 149 20 159 32 C166 41 168 52 165 63 C164 68 164 71 166 73 C171 74 175 73 179 70 C186 65 194 63 201 63 C204 73 204 95 201 106 C194 106 186 104 179 99 C175 96 171 95 166 96 C164 98 164 101 164 105 C164 118 156 131 143 137 C131 143 119 144 108 141 L104 146 L100 139 L95 141 L92 135 C86 134 80 131 75 128 C78 138 78 146 75 154 C67 147 60 137 57 121 C48 114 41 107 35 101 C29 98 21 96 14 95 C12 94 12 92 14 91 Z"/>
+  <path id="fish-forcipiger" d="M3 97 C20 93 38 90 52 86 C60 82 65 74 71 65 C76 57 81 50 88 45 L89 34 L95 39 L99 26 L105 33 L111 22 L117 30 L124 22 L129 30 L137 26 L141 33 C153 36 163 45 167 56 C170 64 169 70 167 74 C166 77 167 79 169 80 C173 81 177 80 181 77 C187 73 194 71 200 71 C203 80 203 97 200 106 C194 106 187 104 181 100 C177 97 173 96 169 97 C167 98 166 100 166 104 C166 115 159 125 148 130 C137 135 126 136 117 133 L113 139 L109 131 L104 134 L101 128 C95 127 90 125 86 122 C89 131 89 139 86 146 C78 139 72 130 69 117 C63 111 58 105 52 99 C38 99 20 100 3 101 C1 100 1 98 3 97 Z"/>
+  <path id="fish-heniochus" d="M16 101 C23 97 29 91 34 83 C38 74 44 63 54 55 C60 50 66 47 72 44 L75 37 L80 40 C84 26 98 10 124 6 C156 1 190 14 210 42 C190 24 160 14 132 18 C116 20 107 28 104 39 C118 38 138 40 151 47 C160 52 165 61 164 71 C163 76 163 79 165 81 C170 83 175 82 179 79 C186 74 194 72 201 72 C204 81 204 102 201 112 C194 112 186 110 179 105 C175 102 170 101 165 102 C162 104 160 107 158 112 C154 126 146 142 134 156 C128 150 121 144 112 141 L107 145 L104 139 C94 139 85 137 78 134 C80 144 79 152 75 160 C67 152 60 142 57 127 C48 121 42 115 37 110 C31 107 23 106 16 105 C14 104 14 102 16 101 Z"/>
+  <path id="fish-darter" d="M6 50C6.7 48.1 9.0 44.9 12.0 42.5C15.0 40.1 19.7 37.4 24.0 35.5C28.3 33.6 33.0 32.2 38.0 31.0C43.0 29.8 50.0 29.1 54.0 28.5C55.0 26.2 56.0 22.0 58.0 19.5C60.0 17.0 62.8 14.8 66.0 13.5C69.2 12.2 73.2 11.5 77.0 11.5C80.8 11.5 85.3 12.2 89.0 13.5C92.7 14.8 96.0 17.0 99.0 19.5C102.0 22.0 105.0 26.2 107.0 28.5C108.2 28.6 110.8 28.9 112.0 29.0C112.6 26.0 113.2 20.2 114.5 17.0C115.8 13.8 118.6 11.8 120.0 10.0C122.8 10.2 127.3 9.8 131.0 11.0C134.7 12.2 138.8 14.7 142.0 17.0C145.2 19.3 147.8 22.1 150.0 25.0C152.2 27.9 153.8 32.1 155.0 34.5C157.8 35.2 162.3 36.8 166.0 37.5C169.7 38.2 173.0 39.6 177.0 39.0C181.0 38.4 185.3 35.7 190.0 34.0C194.7 32.3 201.2 30.2 205.0 29.0C205.8 31.2 207.4 35.0 208.0 38.0C208.6 41.0 208.7 44.0 208.5 47.0C208.3 50.0 207.9 52.9 207.0 56.0C206.1 59.1 204.0 63.1 203.0 65.5C199.8 64.0 194.3 61.4 190.0 59.5C185.7 57.6 181.2 54.9 177.0 54.0C172.8 53.1 169.7 53.6 165.0 54.0C160.3 54.4 153.0 55.9 149.0 56.5C148.5 58.6 148.3 62.2 147.0 65.0C145.7 67.8 142.5 71.0 141.0 73.0C138.0 72.9 132.3 73.4 129.0 72.5C125.7 71.6 123.0 69.6 121.0 67.5C119.0 65.4 118.0 61.9 117.0 60.0C112.8 60.6 104.8 61.9 100.0 62.5C95.2 63.1 91.0 63.4 88.0 63.7C87.8 65.5 88.0 68.5 87.0 71.0C86.0 73.5 83.2 77.0 82.0 79.0C79.5 78.6 75.0 78.8 72.0 77.5C69.0 76.2 66.0 73.2 64.0 71.0C62.0 68.8 61.0 66.1 60.0 64.5C56.5 64.2 51.0 64.1 46.0 63.5C41.0 62.9 35.0 62.1 30.0 61.0C25.0 59.9 19.7 58.2 16.0 57.0C12.3 55.8 9.7 55.2 8.0 54.0C6.3 52.8 5.3 51.9 6.0 50.0Z"/>
+  <path id="fish-shark" d="M4 49C4.3 46.8 9.3 44.5 14.0 42.5C18.7 40.5 25.0 38.8 32.0 37.0C39.0 35.2 47.7 33.4 56.0 32.0C64.3 30.6 75.5 29.4 82.0 28.5C85.0 24.9 89.8 18.3 94.0 14.0C98.2 9.7 103.8 4.6 107.0 2.5C110.2 0.4 111.5 1.8 113.0 1.5C112.5 4.6 110.8 10.2 111.0 14.0C111.2 17.8 112.3 21.2 114.0 24.0C115.7 26.8 119.2 29.2 121.0 31.0C126.2 31.6 134.8 32.5 142.0 33.5C149.2 34.5 158.5 36.1 164.0 37.0C166.0 35.4 169.3 32.0 172.0 30.5C174.7 29.0 178.0 28.6 180.0 28.0C180.0 29.5 179.2 32.0 180.0 34.0C180.8 36.0 183.8 38.5 185.0 40.0C188.5 40.5 195.0 43.0 199.0 42.0C203.0 41.0 205.2 38.0 209.0 34.0C212.8 30.0 217.2 22.8 222.0 18.0C226.8 13.2 234.0 8.2 238.0 5.0C237.0 8.8 235.2 16.8 234.0 20.0C232.8 23.2 231.8 23.0 231.0 24.0C230.2 24.1 228.8 24.4 228.0 24.5C226.5 27.6 223.8 33.4 222.0 37.0C220.2 40.6 217.5 42.3 217.0 46.0C216.5 49.7 217.5 54.5 219.0 59.0C220.5 63.5 224.2 69.5 226.0 73.0C222.5 71.0 216.2 68.3 212.0 65.0C207.8 61.7 205.0 54.9 201.0 53.0C197.0 51.1 191.2 53.4 188.0 53.5C188.0 54.9 187.3 56.9 188.0 59.0C188.7 61.1 191.0 64.2 192.0 66.0C189.2 65.2 184.2 64.8 181.0 63.0C177.8 61.2 175.0 57.4 173.0 55.5C169.2 56.4 161.8 58.1 158.0 59.0C157.8 60.8 156.7 63.3 157.0 66.0C157.3 68.7 159.2 72.8 160.0 75.0C156.8 74.0 151.0 73.1 147.0 71.0C143.0 68.9 138.8 64.6 136.0 62.5C130.0 63.6 119.3 66.0 112.0 67.0C104.7 68.0 97.0 68.1 92.0 68.5C93.2 72.1 94.2 77.2 97.0 83.0C99.8 88.8 106.0 98.0 109.0 103.0C104.2 101.5 95.8 100.3 90.0 97.0C84.2 93.7 78.3 87.9 74.0 83.0C69.7 78.1 66.5 71.4 64.0 67.5C59.0 66.8 50.3 65.6 44.0 64.5C37.7 63.4 31.3 62.5 26.0 61.0C20.7 59.5 15.7 57.5 12.0 55.5C8.3 53.5 3.7 51.2 4.0 49.0Z"/>
+</defs></svg>
+
+<script>
+/* ---------- DNA double helix (hero) ----------
+   A real 3D model drawn with WebGL2, no libraries.
+   Shape: right-handed B-DNA, 10.5 base pairs per turn, pitch 3.4x the
+   radius, strands offset by 144 degrees so the major and minor grooves
+   read correctly. Purines are drawn longer than pyrimidines, A-T pairs
+   carry two hydrogen bonds and G-C pairs three. The bases spell FishF1. */
+function createHelix(canvas, opt) {
+  var gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) return null;
+
+  var TAU = Math.PI * 2, PITCH = 3.4, BP = 10.5, RISE = PITCH / BP, GROOVE = TAU * 0.4;
+  var LEN = 17, HALF = LEN / 2;
+
+  /* ----- shaders ----- */
+  var COMMON = '#version 300 es\nprecision highp float;precision highp int;\n' +
+    'const float TAU=6.28318531,K=TAU/' + PITCH.toFixed(4) + ',GROOVE=' + GROOVE.toFixed(6) + ';\n';
+
+  var GEO = COMMON + [
+    'uniform mat4 uVP;uniform mat3 uM;uniform float uSpin,uReach,uZip;',
+    'out vec3 vP,vN,vC;out float vAO,vR,vE;',
+    'uniform vec3 uInk[7];'
+  ].join('\n');
+
+  // Backbone: a ribbon with rounded edges that follows the helix.
+  var STRAND_VS = GEO + [
+    'layout(location=0) in vec3 a;',
+    'float sp(float v,float e){return sign(v)*pow(abs(v),e);}',
+    'void main(){',
+    ' int st=gl_InstanceID;float s=a.x,th=K*s+uSpin+float(st)*GROOVE;',
+    ' vec3 N=vec3(sin(th),0.,cos(th)),T=normalize(vec3(K*cos(th),1.,-K*sin(th))),B=cross(T,N);',
+    ' float g=smoothstep(uReach,uReach-1.1,abs(s));',
+    ' vec2 h=vec2(.082,.185);',
+    ' vec3 p=vec3(sin(th),s,cos(th))+(N*(sp(a.y,.8)*h.x)+B*(sp(a.z,.8)*h.y))*g;',
+    ' vec3 n=normalize(N*(sp(a.y,1.2)/h.x)+B*(sp(a.z,1.2)/h.y));',
+    ' vP=uM*p;vN=uM*n;vC=uInk[st];',
+    ' vAO=mix(.5,1.,smoothstep(-1.,.5,dot(n,N)));vR=0.;vE=0.;',
+    ' gl_Position=uVP*vec4(vP,1.);',
+    '}'].join('\n');
+
+  // Base pairs and hydrogen bonds: rounded slabs between the strands.
+  var RUNG_VS = GEO + [
+    'layout(location=0) in vec3 aN;layout(location=1) in vec3 aS;',
+    'layout(location=2) in vec4 i0;', // s, start, end, sideways offset
+    'layout(location=3) in vec4 i1;', // half thickness, half width, twist, colour
+    'layout(location=4) in float iN;uniform float uHot;',
+    'void main(){',
+    ' float s=i0.x,th=K*s+uSpin;',
+    ' vec3 A=vec3(sin(th),0.,cos(th)),C=vec3(sin(th+GROOVE),0.,cos(th+GROOVE));',
+    ' float L=distance(A,C);vec3 X=(C-A)/L,Y=vec3(0.,1.,0.),Z=cross(X,Y);',
+    ' float z=clamp((uZip-abs(s))/1.6,0.,1.);z=1.-pow(1.-z,3.);',
+    ' float t0=i0.y,t1=i0.z;bool hb=i1.w>5.5;',
+    ' if(!hb){if(t0<.5)t1=mix(t0,t1,z);else t0=mix(t1,t0,z);}',
+    ' float k=hb?smoothstep(.8,1.,z):smoothstep(0.,.12,z);',
+    ' float e=(iN-uHot)*1.25,hot=exp(-e*e);',
+    ' vec3 h=vec3((t1-t0)*L*.5,i1.x,i1.y);h.yz*=k*(1.+.22*hot);h.x=max(h.x,1e-3);',
+    ' float r=min(min(h.x,h.y),h.z)*.98;',
+    ' vec3 q=aS*(h-r)+aN*r;q.z+=i0.w;',
+    ' float cz=cos(i1.z),sz=sin(i1.z);',
+    ' q.yz=mat2(cz,sz,-sz,cz)*q.yz;vec3 n=aN;n.yz=mat2(cz,sz,-sz,cz)*n.yz;',
+    ' float x=(t0+t1)*.5*L+q.x;',
+    ' vec3 p=A+X*x+Y*(q.y+s)+Z*q.z;vec3 nn=X*n.x+Y*n.y+Z*n.z;',
+    ' vP=uM*p;vN=uM*nn;vC=uInk[int(i1.w+.5)];',
+    ' float d=min(x,L-x);',
+    ' vAO=(1.-.42*abs(n.y))*mix(.5,1.,smoothstep(.02,.34,d));vR=1.;vE=hot;',
+    ' gl_Position=uVP*vec4(vP,1.);if(k<=0.)gl_Position=vec4(2.,2.,2.,1.);',
+    '}'].join('\n');
+
+  var DEPTH_FS = COMMON + 'void main(){}';
+
+  var SHADE_FS = COMMON + [
+    'in vec3 vP,vN,vC;in float vAO,vR,vE;',
+    'layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;',
+    'uniform mat4 uLVP;uniform vec3 uL,uEye,uSky,uHorizon,uGround,uKey,uFog;',
+    'uniform vec4 uFocus;uniform highp sampler2DShadow uSh;',
+    'float shadow(vec3 p,vec3 n,float nl){',
+    ' vec4 q=uLVP*vec4(p+n*.03,1.);vec3 c=q.xyz*.5+.5;c.z-=.0016;',
+    ' vec2 t=1./vec2(textureSize(uSh,0));float s=0.;',
+    ' for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)s+=texture(uSh,vec3(c.xy+vec2(x,y)*t*1.7,c.z));',
+    ' return s/25.;}',
+    'vec3 env(vec3 d,float e){',
+    ' vec3 c=mix(uGround,uHorizon,smoothstep(-.7,.05,d.y));c=mix(c,uSky,smoothstep(0.,.9,d.y));',
+    ' float a=smoothstep(.80-e,.80+e,dot(d,normalize(vec3(.42,.74,.52))));',
+    ' float b=smoothstep(.86-e,.86+e,dot(d,normalize(vec3(-.88,.22,.42))));',
+    ' return c+mix(vec3(.80,.99,.97),uKey,vR)*a*5.2+vec3(.92,1.,.99)*b*1.6;}',
+    'void main(){',
+    ' vec3 N=normalize(vN),V=normalize(uEye-vP);float nl=dot(N,uL),nv=max(dot(N,V),0.);',
+    ' float sh=shadow(vP,N,nl);',
+    ' float wrap=mix(.22,.38,vR),d=clamp((nl+wrap)/(1.+wrap),0.,1.);',
+    ' float lit=d*mix(sh,1.,mix(.12,.30,vR));',
+    ' vec3 hemi=mix(uGround,uSky,N.y*.5+.5);hemi=mix(hemi,uHorizon,.35);',
+    // light that soaks into the material keeps the shadow side colourful, not grey
+    ' vec3 deep=pow(vC,vec3(1.35));',
+    ' vec3 amb=mix(hemi*.66,mix(hemi,vec3(.96,.97,.93),.66)*.92,vR);',
+    ' vec3 col=vC*uKey*lit*mix(.70,.80,vR)+mix(deep,vC,.5)*amb*mix(vAO,1.,.12*vR);',
+    ' float f=pow(1.-nv,5.),rough=mix(.10,.2,vR),F=mix(.05,.04,vR)+.55*f;',
+    ' vec3 R=reflect(-V,N);',
+    ' col+=env(R,rough)*F*mix(.35,1.,vAO)*mix(.45,1.,sh);',
+    ' vec3 H=normalize(uL+V);float nh=max(dot(N,H),0.),a2=mix(.02,.05,vR),q=nh*nh*(a2-1.)+1.;',
+    ' col+=uKey*sh*step(0.,nl)*min(a2/(3.14159*q*q),14.)*.035;',
+    ' col+=(vC*.42+.10)*vE;',
+    ' float z=uEye.z-vP.z,c=(z-uFocus.x)/(z>uFocus.x?uFocus.y:uFocus.z);',
+    ' float fog=smoothstep(0.,1.,(z-uFocus.x)/uFocus.w);',
+    ' col=mix(col,uFog,fog*.72);',
+    ' float al=1.-fog*.35;',
+    ' o0=vec4(min(col,1.)*al,al);o1=vec4(clamp(c,-1.,1.)*.5+.5,1.,0.,1.);',
+    '}'].join('\n');
+
+  var FULL_VS = COMMON + 'out vec2 uv;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+
+  var LIB = [
+    'uniform vec2 uRes;uniform float uDpr;',
+    'vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}',
+    'vec3 enc(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}',
+    'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}',
+    'vec2 css(){return vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;}',      // CSS pixels from the top left
+    // dissolves the picture where the words are, so the text always stays readable
+    'uniform vec4 uMask;float mask(vec2 p){return max(smoothstep(uMask.x,uMask.x+uMask.y,p.x),smoothstep(uMask.z,uMask.z+uMask.w,p.y));}',
+    // and just below the menu bar
+    'uniform vec2 uTop;float below(vec2 p){return smoothstep(uTop.x,uTop.y,p.y);}'
+  ].join('\n');
+
+  // 1. Sunlit water, with the helix's soft shadow in it.
+  var WATER_FS = COMMON + LIB + [
+    'in vec2 uv;out vec4 o;',
+    'uniform sampler2D uCol;uniform vec4 uGlow;uniform float uTime,uR;uniform vec3 uBgA,uBgB,uBgC,uBgD,uShade;',
+    'void main(){',
+    ' vec2 px=css(),res=uRes/uDpr;',
+    ' float d=length((px-uGlow.xy)/uGlow.zw);',
+    ' vec3 g=mix(uBgC,uBgB,smoothstep(0.,.80,d));g=mix(g,uBgA,smoothstep(.55,1.5,d));',
+    ' float deep=smoothstep(.30,1.05,px.y/res.y)*smoothstep(uGlow.x-uGlow.z*1.05,uGlow.x+uGlow.z*.5,px.x);',
+    ' g=mix(g,uBgD,deep*.46);',
+    // slow shafts of sunlight coming down from the top right
+    ' vec2 sp=px-vec2(res.x*.88,-res.y*.6);float an=atan(sp.x,sp.y),t=uTime*.06;',
+    ' float ray=sin(an*17.+t)*.5+sin(an*31.-t*1.7)*.3+sin(an*53.+t*2.3)*.2;',
+    ' ray=smoothstep(.0,.95,ray)*smoothstep(res.y*1.6,res.y*.4,length(sp))*mask(px);',
+    ' g=mix(g,vec3(1.),ray*.22);',
+    ' vec3 bg=lin(g);',
+    ' vec2 so=vec2(-.18,.36)*uR*uDpr/uRes;float s=0.;',
+    ' for(int i=0;i<10;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/10.);s+=textureLod(uCol,uv+so+vec2(cos(a),sin(a))*r*uR*.45*uDpr/uRes,5.).a;}',
+    ' bg*=mix(vec3(1.),uShade,s*.1*.58*mask(px)*below(px));',
+    ' vec3 c=enc(bg)+(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)/255.;o=vec4(c,1.);}'].join('\n');
+
+  // 2. Butterflyfish far off in the water: soft silhouettes, never sharp.
+  var FISH_VS = COMMON + [
+    'layout(location=0) in vec2 a;layout(location=1) in vec4 f0;layout(location=2) in vec4 f1;',
+    'uniform vec2 uRes;uniform float uDpr;out vec2 vT;out float vA,vB;',
+    'void main(){',                                                    // f0: x, y, length, kind   f1: opacity, blur, beat, tilt
+    ' vec2 q=a;float tail=smoothstep(.45,1.,a.x);',
+    ' q.x-=tail*(a.x-.45)*(.16+.16*sin(f1.z));',                      // the tail sweeps toward and away from us
+    ' q=(q-.5)*vec2(1.,170./220.);float c=cos(f1.w),s=sin(f1.w);q=mat2(c,s,-s,c)*q*f0.z*1.2857;',
+    ' vec2 p=(f0.xy+q)*uDpr/uRes;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);',
+    ' vT=vec2((a.x+f0.w)/3.,a.y);vA=f1.x;vB=f1.y;}'].join('\n');
+  var FISH_FS = COMMON + LIB + 'in vec2 vT;in float vA,vB;out vec4 o;uniform sampler2D uFish;uniform vec3 uFishC;' +
+    'void main(){float a=textureLod(uFish,vT,vB).a*vA*mask(css());o=vec4(uFishC*a,a);}';
+
+  // 3. The helix, with camera-style focus blur in front of and behind the focal plane.
+  var LENS_FS = COMMON + LIB + [
+    'in vec2 uv;out vec4 o;uniform sampler2D uCol,uCoc;uniform float uBlur,uDof;',
+    'void main(){',
+    ' if(textureLod(uCol,uv,6.).a+textureLod(uCol,uv,4.).a<.0015)discard;',
+    ' vec4 h=textureLod(uCol,uv,0.);',
+    ' if(uDof>.5){',
+    '  vec2 k0=textureLod(uCoc,uv,0.).rg;float d0=k0.g>.01?k0.r/k0.g:1.,z0=k0.g>.01?abs(d0*2.-1.):1.;',
+    '  vec4 acc=h;float tot=1.,lod=max(0.,log2(uBlur*.16));',
+    '  for(int i=0;i<60;i++){',
+    '   float r=pow((float(i)+.5)/60.,.68),a=float(i)*2.39996;',      // more samples near the middle: soft edges without steps
+    '   vec2 q=uv+vec2(cos(a),sin(a))*r*uBlur/uRes,k=textureLod(uCoc,q,0.).rg;',
+    '   bool hit=k.g>.01;float d=hit?k.r/k.g:1.,z=hit?abs(d*2.-1.):1.;',
+    '   vec4 c=textureLod(uCol,q,hit?lod*smoothstep(.1,.5,min(r,z)):0.);',
+    '   if(d>d0+.004)z=z0;',                                           // whatever lies behind shows through only as far as this point is out of focus
+    '   acc+=mix(acc/tot,c,smoothstep(r-.10,r+.05,z));tot+=1.;}',
+    '  h=acc/tot;}',
+    ' float a=h.a*mask(css())*below(css());if(a<.002)discard;',
+    ' o=vec4(enc(h.rgb/h.a)*a,a);}'].join('\n');
+
+  function program(vs, fs) {
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
+      var sh = gl.createShader(s[0]);
+      gl.shaderSource(sh, s[1]); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); }
+    return { p: p, u: u };
+  }
+
+  var strandP = program(STRAND_VS, SHADE_FS), rungP = program(RUNG_VS, SHADE_FS);
+  var strandD = program(STRAND_VS, DEPTH_FS), rungD = program(RUNG_VS, DEPTH_FS);
+  var waterP = program(FULL_VS, WATER_FS), fishP = program(FISH_VS, FISH_FS), lensP = program(FULL_VS, LENS_FS);
+
+  /* ----- geometry ----- */
+  function buf(target, data) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; }
+
+  var strandVAO = gl.createVertexArray(), strandN;
+  (function () {
+    var ns = Math.ceil(LEN / 0.045), nu = 22, v = [], ix = [];
+    for (var i = 0; i <= ns; i++) for (var j = 0; j < nu; j++) {
+      var t = TAU * j / nu; v.push(-HALF + LEN * i / ns, Math.cos(t), Math.sin(t));
+      if (i < ns) { var a = i * nu + j, b = i * nu + (j + 1) % nu; ix.push(a, b, a + nu, b, b + nu, a + nu); }
+    }
+    gl.bindVertexArray(strandVAO);
+    buf(gl.ARRAY_BUFFER, new Float32Array(v));
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    buf(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix)); strandN = ix.length;
+  })();
+
+  var rungVAO = gl.createVertexArray(), rungN, rungCount;
+  (function () {
+    var k = 4, m = 2 * k + 2, v = [], ix = [];
+    function co(i) { var neg = i <= k, t = neg ? -1 + i / k : (i - k - 1) / k; return [Math.tan(t * Math.PI / 4), neg ? -1 : 1]; }
+    for (var f = 0; f < 6; f++) {
+      var ax = f >> 1, sg = f & 1 ? 1 : -1, base = v.length / 6;
+      for (var i = 0; i < m; i++) for (var j = 0; j < m; j++) {
+        var a = co(i), b = co(j), p = [0, 0, 0], s = [0, 0, 0];
+        p[ax] = sg; s[ax] = sg; p[(ax + 1) % 3] = a[0]; s[(ax + 1) % 3] = a[1]; p[(ax + 2) % 3] = b[0]; s[(ax + 2) % 3] = b[1];
+        var l = Math.hypot(p[0], p[1], p[2]);
+        v.push(p[0] / l, p[1] / l, p[2] / l, s[0], s[1], s[2]);
+        if (i < m - 1 && j < m - 1) { var q = base + i * m + j; if (sg > 0) ix.push(q, q + m, q + 1, q + 1, q + m, q + m + 1); else ix.push(q, q + 1, q + m, q + 1, q + m + 1, q + m); }
+      }
+    }
+    var inst = [], SEQ = opt.sequence, PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' }, INK = { A: 2, T: 3, G: 4, C: 5 };
+    var n = Math.floor(LEN / RISE), first = Math.floor((n - SEQ.length) / 2);
+    for (var r = 0; r < n; r++) {
+      // letters run 5' to 3' upwards, with the full primer centred in view
+      var c = SEQ[((r - first) % SEQ.length + SEQ.length) % SEQ.length], d = PAIR[c], s0 = (r - (n - 1) / 2) * RISE;
+      var pur = c === 'A' || c === 'G', split = pur ? 0.555 : 0.445, gap = 0.062, tw = 0.16;
+      inst.push(s0, 0.03, split - gap / 2, 0, 0.066, 0.150, tw, INK[c], r - first);
+      inst.push(s0, split + gap / 2, 0.97, 0, 0.066, 0.150, -tw, INK[d], r - first);
+      var bonds = (c === 'A' || c === 'T') ? [-0.055, 0.055] : [-0.085, 0, 0.085];
+      bonds.forEach(function (z) { inst.push(s0, split - gap / 2 - 0.012, split + gap / 2 + 0.012, z, 0.014, 0.014, 0, 6, r - first); });
+    }
+    rungCount = inst.length / 9;
+    gl.bindVertexArray(rungVAO);
+    buf(gl.ARRAY_BUFFER, new Float32Array(v));
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    buf(gl.ARRAY_BUFFER, new Float32Array(inst));
+    [2, 3].forEach(function (l, i) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 36, i * 16); gl.vertexAttribDivisor(l, 1); });
+    gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 1, gl.FLOAT, false, 36, 32); gl.vertexAttribDivisor(4, 1);
+    buf(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix)); rungN = ix.length;
+  })();
+  var emptyVAO = gl.createVertexArray();
+
+  // the three classic butterflyfish shapes, drawn once into a small texture
+  var CELL = 512, MAXFISH = 16, fishTex = gl.createTexture(), fishVAO = gl.createVertexArray(), fishBuf, fishN;
+  (function () {
+    var cv = document.createElement('canvas'); cv.width = CELL * 3; cv.height = CELL; var c = cv.getContext('2d');
+    opt.fish.forEach(function (d, i) {
+      c.save(); c.translate(i * CELL + CELL / 9, CELL / 9); c.scale(CELL * 7 / 9 / 220, CELL * 7 / 9 / 170); c.fill(new Path2D(d)); c.restore();
+    });
+    gl.bindTexture(gl.TEXTURE_2D, fishTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    var v = [], n = 14;
+    for (var i = 0; i < n; i++) { var x0 = i / n, x1 = (i + 1) / n; v.push(x0, 0, x0, 1, x1, 0, x1, 0, x0, 1, x1, 1); }
+    fishN = v.length / 2;
+    gl.bindVertexArray(fishVAO);
+    buf(gl.ARRAY_BUFFER, new Float32Array(v)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    fishBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fishBuf); gl.bufferData(gl.ARRAY_BUFFER, MAXFISH * 32, gl.DYNAMIC_DRAW);
+    [1, 2].forEach(function (l, i) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, i * 16); gl.vertexAttribDivisor(l, 1); });
+  })();
+  gl.bindVertexArray(null);
+
+  /* ----- render targets ----- */
+  var SHW = 640, SHH = 2560;
+  if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < SHH) { SHW = 512; SHH = 2048; }
+  var shTex = gl.createTexture(), shFB = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, shTex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SHW, SHH);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shFB);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0);
+  gl.drawBuffers([gl.NONE]);
+
+  var T = null, SAMPLES = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+  function targets(w, h) {
+    if (T) { [T.c, T.k].forEach(function (t) { gl.deleteTexture(t); }); [T.rc, T.rk, T.rd].forEach(function (r) { gl.deleteRenderbuffer(r); }); [T.ms, T.f0, T.f1].forEach(function (f) { gl.deleteFramebuffer(f); }); }
+    function tex(fmt, levels) {
+      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, levels, fmt, w, h);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, levels > 1 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return t;
+    }
+    function rb(fmt) { var r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, SAMPLES, fmt, w, h); return r; }
+    function fb(t) { var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return f; }
+    T = { w: w, h: h, c: tex(gl.SRGB8_ALPHA8, Math.floor(Math.log2(Math.max(w, h))) + 1), k: tex(gl.RG8, 1), rc: rb(gl.SRGB8_ALPHA8), rk: rb(gl.RG8), rd: rb(gl.DEPTH_COMPONENT24) };
+    T.f0 = fb(T.c); T.f1 = fb(T.k);
+    T.ms = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, T.ms);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, T.rc);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.RENDERBUFFER, T.rk);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, T.rd);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('framebuffer');
+  }
+
+  /* ----- small maths helpers (column-major) ----- */
+  function mul(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  function lin(h) { return hex(h).map(function (c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); }
+
+  var C = opt.colors, D = 12.5;
+  var inks = new Float32Array([].concat(lin(C.strand1), lin(C.strand2), lin(C.A), lin(C.T), lin(C.G), lin(C.C), lin(C.bond)));
+  var bg = { a: hex(C.bgA), b: hex(C.bgB), c: hex(C.bgC), d: hex(C.bgD) }, shade = lin(C.shade), fog = lin(C.fog), fishC = hex(C.fish);
+  var sky = lin(C.sky), horizon = lin(C.horizon), ground = lin(C.ground), key = [1.0, 0.975, 0.93];
+  var light = norm([0.46, 0.74, 0.62]);
+
+  /* ----- one frame -----
+     v: size w, h and centre x, y in CSS pixels; R = helix radius; roll, pitch, yaw, spin = angles;
+     reach, zip = how much of the strands and base pairs is built; mask, top = where it fades for the text and the menu */
+  function render(v) {
+    var w = Math.max(2, Math.round(v.w * v.dpr)), h = Math.max(2, Math.round(v.h * v.dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (!T || T.w !== w || T.h !== h) targets(w, h);
+
+    // helix orientation: lean away (pitch), then roll in the picture plane
+    var cr = Math.cos(v.roll), sr = Math.sin(v.roll), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), cy = Math.cos(v.yaw || 0), sy = Math.sin(v.yaw || 0);
+    function rot(p) {
+      var y = p[1] * cp - p[2] * sp, z = p[1] * sp + p[2] * cp, x = p[0] * cr - y * sr; y = p[0] * sr + y * cr;
+      return [x * cy + z * sy, y, -x * sy + z * cy];
+    }
+    var ex = rot([1, 0, 0]), ey = rot([0, 1, 0]), ez = rot([0, 0, 1]);
+    var M = new Float32Array([].concat(ex, ey, ez));
+
+    // camera: x and y in helix radii, centred on (v.x, v.y)
+    var sx = 2 * v.R / v.w, sy2 = 2 * v.R / v.h, ox = 2 * v.x / v.w - 1, oy = 1 - 2 * v.y / v.h, n = 1.5, f = 40;
+    var VP = mul(new Float32Array([sx * D, 0, 0, 0, 0, sy2 * D, 0, 0, -ox, -oy, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]),
+      new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -D, 1]));
+
+    // light camera, stretched along the helix so shadows stay crisp
+    var lz = light, ly = norm([ey[0] - lz[0] * dot(ey, lz), ey[1] - lz[1] * dot(ey, lz), ey[2] - lz[2] * dot(ey, lz)]), lx = cross(ly, lz);
+    var hx = 1.32, hy = HALF * Math.sqrt(1 - Math.pow(dot(ey, lz), 2)) + 1.2, hz = HALF + 2;
+    var LVP = new Float32Array([lx[0] / hx, ly[0] / hy, -lz[0] / hz, 0, lx[1] / hx, ly[1] / hy, -lz[1] / hz, 0, lx[2] / hx, ly[2] / hy, -lz[2] / hz, 0, 0, 0, 0, 1]);
+
+    function pass(P, vp, main) {
+      gl.useProgram(P.p); var u = P.u;
+      gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix3fv(u.uM, false, M);
+      gl.uniform1f(u.uSpin, v.spin); gl.uniform1f(u.uReach, v.reach); gl.uniform1f(u.uZip, v.zip);
+      if (u.uHot) gl.uniform1f(u.uHot, v.hot === undefined ? -99 : v.hot);
+      if (!main) return;
+      gl.uniform3fv(u.uInk, inks); gl.uniformMatrix4fv(u.uLVP, false, LVP);
+      gl.uniform3fv(u.uL, light); gl.uniform3f(u.uEye, 0, 0, D);
+      gl.uniform3fv(u.uSky, sky); gl.uniform3fv(u.uHorizon, horizon); gl.uniform3fv(u.uGround, ground); gl.uniform3fv(u.uKey, key); gl.uniform3fv(u.uFog, fog);
+      gl.uniform4f(u.uFocus, D - v.focus, v.farRange, v.nearRange, v.fogRange); gl.uniform1i(u.uSh, 0);
+    }
+    function strands() { gl.bindVertexArray(strandVAO); gl.drawElementsInstanced(gl.TRIANGLES, strandN, gl.UNSIGNED_INT, 0, 2); }
+    function rungs() { gl.bindVertexArray(rungVAO); gl.drawElementsInstanced(gl.TRIANGLES, rungN, gl.UNSIGNED_SHORT, 0, rungCount); }
+
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shFB); gl.viewport(0, 0, SHW, SHH); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+    pass(strandD, LVP); strands(); pass(rungD, LVP); rungs();
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.ms); gl.viewport(0, 0, w, h);
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+    gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]); gl.clearBufferfv(gl.DEPTH, 0, [1]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shTex);
+    pass(strandP, VP, true); strands(); pass(rungP, VP, true); rungs();
+
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, T.ms);
+    [[gl.COLOR_ATTACHMENT0, T.f0], [gl.COLOR_ATTACHMENT1, T.f1]].forEach(function (r) {
+      gl.readBuffer(r[0]); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, r[1]);
+      gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    });
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1, gl.DEPTH_ATTACHMENT]);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.bindTexture(gl.TEXTURE_2D, T.c); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.k);
+    function start(P) { gl.useProgram(P.p); gl.uniform2f(P.u.uRes, w, h); gl.uniform1f(P.u.uDpr, v.dpr); gl.uniform4fv(P.u.uMask, v.mask); if (P.u.uTop) gl.uniform2fv(P.u.uTop, v.top); return P.u; }
+
+    var u = start(waterP);
+    gl.uniform1i(u.uCol, 0); gl.uniform4fv(u.uGlow, v.glow); gl.uniform1f(u.uTime, v.time); gl.uniform1f(u.uR, v.R);
+    gl.uniform3fv(u.uBgA, bg.a); gl.uniform3fv(u.uBgB, bg.b); gl.uniform3fv(u.uBgC, bg.c); gl.uniform3fv(u.uBgD, bg.d); gl.uniform3fv(u.uShade, shade);
+    gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (v.fish && v.fish.length) {
+      u = start(fishP); if (v.fishMask) gl.uniform4fv(u.uMask, v.fishMask); gl.uniform3fv(u.uFishC, fishC); gl.uniform1i(u.uFish, 2);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, fishTex);
+      gl.bindVertexArray(fishVAO); gl.bindBuffer(gl.ARRAY_BUFFER, fishBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, v.fish);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, fishN, Math.min(MAXFISH, v.fish.length / 8));
+    }
+
+    u = start(lensP); gl.uniform1i(u.uCol, 0); gl.uniform1i(u.uCoc, 1); gl.uniform1f(u.uBlur, v.blur * v.dpr); gl.uniform1f(u.uDof, v.dof === false ? 0 : 1);
+    gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+  return { render: render, gl: gl };
+}
+
+/* ---------- the opening: puts the DNA beside the words and keeps it turning ---------- */
+function startOpening() {
+  var hero = document.getElementById('opening'), strip = document.getElementById('seq'), canvas = document.getElementById('scene'), copy = document.getElementById('heroCopy'), pause = document.getElementById('pause');
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.seq__row i'));
+  var css = getComputedStyle(document.documentElement);
+  function colour(name) { return css.getPropertyValue('--' + name).trim(); }
+
+  var TURN = 0.30;          // turning speed, radians per second
+  var SCROLL_TURN = 1.6;    // extra turning per screen scrolled
+  var READ = 0.6;           // seconds per letter while the primer is being read
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  var scene = null;
+  try {
+    scene = createHelix(canvas, {
+      sequence: tiles.map(function (t) { return t.textContent; }).join(''),
+      fish: ['chaetodon', 'forcipiger', 'heniochus'].map(function (n) { return document.getElementById('fish-' + n).getAttribute('d'); }),
+      colors: {
+        strand1: '#EEF5F2', strand2: '#0A6172', bond: '#FFFFFF',
+        A: colour('yellow'), T: colour('coral'), G: colour('mint'), C: colour('teal'),
+        bgA: '#F3FBFA', bgB: colour('water-soft'), bgC: colour('water'), bgD: '#2FA3A8',
+        shade: '#0E6470', fog: '#7CCFCC', sky: '#F4FFFD', horizon: '#A6E0DC', ground: '#14707C', fish: '#157680'
+      }
+    });
+  } catch (e) { scene = null; }
+  if (!scene) { hero.classList.add('hero--still'); canvas.remove(); return; }
+
+  // butterflyfishes in pairs: height, start, length, kind, opacity, blur, speed
+  var FISH = [
+    [.27, .08, 104, 0, .34, 3.0, 11], [.315, .155, 92, 0, .30, 3.3, 11],
+    [.70, .30, 112, 2, .32, 3.1, 9], [.765, .385, 98, 2, .28, 3.4, 9],
+    [.60, .72, 88, 1, .30, 3.3, 13], [.655, .79, 80, 1, .26, 3.6, 13],
+    [.17, .60, 62, 0, .24, 4.0, 7], [.20, .645, 56, 0, .22, 4.1, 7],
+    [.44, .95, 70, 1, .22, 3.9, 8]
+  ];
+  var fishData = new Float32Array(FISH.length * 8);
+
+  var v = { blur: 13, focus: 0, farRange: 3.7, nearRange: 3.1, fogRange: 8.5, fish: fishData, time: 0, spin: 0, reach: 20, zip: 20, hot: -99 };
+  var side = true, left = 0, quality = 1;
+
+  function layout() {
+    v.w = canvas.clientWidth; v.h = canvas.clientHeight;
+    if (v.w < 2 || v.h < 2) return false;
+    var box = hero.getBoundingClientRect(), right = 0, r = document.createRange();
+    copy.querySelectorAll('h1, .hero__lead, .hero__sub').forEach(function (el) { r.selectNodeContents(el); right = Math.max(right, r.getBoundingClientRect().right - box.left); });
+    side = getComputedStyle(hero).getPropertyValue('--beside').trim() === '1';     // set in the styles: next to the words, or below them
+    if (side) {
+      var room = v.w - right;
+      v.R = Math.max(40, Math.min(room * .22, v.h * .142, 190)); v.top = [26, 150];
+      v.x = right + room * .5; v.y = v.h * .49;
+      v.roll = -.5; v.pitch = -.52;
+      v.mask = [right - 90, 170, 1e5, 1]; v.fishMask = [right + 10, 190, 1e5, 1];
+      v.glow = [v.x, v.y * .92, Math.max(v.R * 4.7, v.w * .40), Math.max(v.R * 4.5, v.h * .76)];
+      left = right - 60;
+    } else {
+      // between the buttons and the row of base pairs, tilted just enough to fit
+      var top = copy.getBoundingClientRect().bottom - box.top, area = strip.getBoundingClientRect().top - box.top - top;
+      v.R = Math.max(44, Math.min(v.w * .165, area * .25)); v.top = [-2, -1];
+      v.x = v.w * .5; v.y = top + area * .5;
+      v.roll = clamp(Math.atan((area * 1.06 - v.R * 2.2) / v.w), .16, .44) - Math.PI / 2; v.pitch = -.36;
+      v.mask = v.fishMask = [1e5, 1, top + 4, 70];
+      v.glow = [v.w * .56, v.y + 20, v.w * .95, area * .95];
+      left = 0;
+    }
+    v.blur = v.R * .115;
+    // at least 1.5 dots per pixel for smooth edges, at most about 4 million dots in all
+    var dpr = Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2));
+    v.dpr = Math.min(dpr, Math.sqrt(4.2e6 / (v.w * v.h))) * quality;
+    return true;
+  }
+
+  function swim(t) {
+    var span = v.w - left + 320;
+    FISH.forEach(function (f, i) {
+      var k = i * 8, scale = side ? 1 : .72, beat = t * (1.6 + (i % 3) * .3) + i * 1.7;
+      fishData[k] = v.w + 160 - ((f[1] * span + t * f[6]) % span);
+      fishData[k + 1] = (side ? f[0] : .48 + f[0] * .42) * v.h + Math.sin(t * .35 + i) * 7;
+      fishData[k + 2] = f[2] * scale; fishData[k + 3] = f[3];
+      fishData[k + 4] = f[4]; fishData[k + 5] = f[5]; fishData[k + 6] = beat; fishData[k + 7] = Math.cos(t * .35 + i) * .045;
+    });
+  }
+
+  function mark(i) { tiles.forEach(function (t, n) { t.classList.toggle('is-read', n === i); }); }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  var begun = false, last = 0, clock = 0, raf = 0, awake = false, extra = 0, seenY = window.scrollY, spun = 0;
+  var aim = [0, 0], lean = [0, 0], hover = -1, read = -1, gaps = [], playing = true;
+
+  function draw() {
+    var intro = clock / 2.4;
+    v.time = clock; v.reach = 9.2 * easeOut(clamp(intro * 1.25, 0, 1)) + .6; v.zip = 11 * easeOut(clamp(intro * 1.15 - .15, 0, 1));
+    if (calm.matches) { v.reach = v.zip = 20; }
+    v.spin = 3.6 - clock * TURN - spun + (calm.matches ? 0 : 1.6 * (1 - easeOut(clamp(intro, 0, 1))));
+    v.yaw = lean[0] * .16;
+    var p = v.pitch; v.pitch = p + lean[1] * .10;
+    swim(clock); scene.render(v); v.pitch = p;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!awake) return;
+    raf = requestAnimationFrame(frame);
+    var gap = now - last;
+    if (gap < 13) return;                       // 60 frames a second is plenty on 120 Hz screens
+    last = now;
+    var dt = clamp(gap / 1000, 0, .05);
+    clock += dt; begun = true;
+
+    // scrolling and dragging add turns, then ease off
+    var y = window.scrollY; extra += (y - seenY) / window.innerHeight * SCROLL_TURN; seenY = y;
+    var step = extra * (1 - Math.exp(-dt * 4)); spun += step; extra -= step;
+    lean[0] += (aim[0] - lean[0]) * (1 - Math.exp(-dt * 3)); lean[1] += (aim[1] - lean[1]) * (1 - Math.exp(-dt * 3));
+
+    // read the primer 5' to 3', one base pair at a time
+    var at = hover >= 0 ? hover : Math.floor(((clock - 3.2) / READ) % (tiles.length + 5));
+    if (clock < 3.2 && hover < 0) at = -1;
+    if (at >= tiles.length) at = -1;
+    if (at !== read) { read = at; mark(at); }
+    var goal = at < 0 ? -99 : at;
+    v.hot = goal < 0 || v.hot < -9 || Math.abs(goal - v.hot) > 2 ? goal : v.hot + (goal - v.hot) * (1 - Math.exp(-dt * 12));
+
+    draw();
+
+    // if this computer struggles, draw fewer pixels rather than stutter
+    if (gaps.push(gap) === 60) { gaps.sort(function (a, b) { return a - b; }); if (gaps[30] > 24 && quality > .45) { quality *= .8; layout(); } gaps = []; }
+  }
+
+  function wake() { if (awake || !playing || !visible || calm.matches || document.hidden) return; awake = true; last = performance.now(); seenY = window.scrollY; gaps = []; raf = requestAnimationFrame(frame); }
+  function rest() { awake = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  // time the full scene on this computer before showing it, and choose a resolution that stays smooth
+  function measure() {
+    var best = 1e9, dot = new Uint8Array(4), gl = scene.gl;
+    swim(0);
+    for (var i = 0; i < 3; i++) { var t = performance.now(); scene.render(v); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); if (i) best = Math.min(best, performance.now() - t); }
+    if (best > 12) { quality = Math.max(.45, Math.sqrt(12 / best)); layout(); }
+  }
+
+  var visible = false;
+  if (!layout()) return;
+  if (!calm.matches) measure();
+  draw(); canvas.classList.add('is-on'); pause.hidden = calm.matches;
+  // the helix builds itself in front of the visitor; if nobody is watching (a hidden tab, a preview picture), show it finished
+  setTimeout(function () { if (!begun && !calm.matches) { clock = 3; draw(); } }, 900);
+
+  // draw only while some of the scene shows between the menu bar and the page that slides over it
+  var sheet = document.getElementById('content'), bar = document.getElementById('siteNav');
+  function covered() { var on = sheet.getBoundingClientRect().top > bar.offsetHeight + 1; if (on === visible) return; visible = on; if (on) wake(); else rest(); }
+  addEventListener('scroll', covered, { passive: true }); addEventListener('resize', covered); covered();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); else wake(); });
+  calm.addEventListener('change', function () { pause.hidden = calm.matches; if (calm.matches) { rest(); mark(-1); v.hot = -99; draw(); } else wake(); });
+  pause.addEventListener('click', function () {
+    playing = !playing; pause.classList.toggle('is-paused', !playing);
+    pause.title = playing ? 'Pause animation' : 'Play animation'; pause.setAttribute('aria-label', pause.title);
+    if (playing) wake(); else rest();
+  });
+
+  var redo = function () { if (layout()) draw(); };
+  new ResizeObserver(redo).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redo);
+
+  // the helix leans a little toward the pointer; drag it to spin it, or click to give it a push
+  var held = null, moved = 0;
+  function near(e) {
+    var b = canvas.getBoundingClientRect(), dx = e.clientX - b.left - v.x, dy = e.clientY - b.top - v.y;
+    return Math.abs(dx * Math.cos(v.roll) - dy * Math.sin(v.roll)) < v.R * 1.35;
+  }
+  hero.addEventListener('pointermove', function (e) {
+    if (!awake) return;
+    if (held !== null) { moved += Math.abs(e.clientX - held); extra -= (e.clientX - held) / v.R * .9; held = e.clientX; return; }
+    if (e.pointerType !== 'mouse') return;
+    aim = [clamp((e.clientX - v.x) / v.w * 2, -1, 1), clamp((e.clientY - v.y) / v.h * 2, -1, 1)];
+    canvas.style.cursor = near(e) ? 'grab' : '';
+  });
+  hero.addEventListener('pointerleave', function () { aim = [0, 0]; });
+  canvas.addEventListener('pointerdown', function (e) { if (!awake || !near(e)) return; held = e.clientX; moved = 0; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointerup', function () { if (held !== null && moved < 5) extra += 2.4; });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { held = null; canvas.style.cursor = ''; }); });
+
+  // point at a letter to find its base pair in the helix
+  tiles.forEach(function (t, i) { t.addEventListener('pointerenter', function () { hover = i; }); t.addEventListener('pointerleave', function () { hover = -1; }); });
+
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); rest(); playing = false; pause.hidden = true; hero.classList.add('hero--still'); canvas.classList.remove('is-on'); });
+}
+
+/* ---------- navigation ---------- */
+function startNav() {
+  var nav = document.getElementById('siteNav'), menu = document.getElementById('menu'), open = document.getElementById('menuOpen');
+  var sheet = document.getElementById('content');
+  var onScroll = function () { nav.classList.toggle('is-scrolled', sheet.getBoundingClientRect().top <= nav.offsetHeight + 1); };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
+  var spy = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      links.forEach(function (a) { if (a.hash === '#' + e.target.id) { if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
+
+  function show(on) {
+    menu.classList.toggle('is-open', on); menu.inert = !on;
+    document.querySelectorAll('.skip-link, .nav, main, .footer').forEach(function (el) { el.inert = on; }); open.setAttribute('aria-expanded', on);
+    document.body.style.overflow = on ? 'hidden' : '';
+    (on ? document.getElementById('menuClose') : open).focus({ preventScroll: true });
+  }
+  open.addEventListener('click', function () { show(true); });
+  document.getElementById('menuClose').addEventListener('click', function () { show(false); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { show(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) show(false); });
+
+  // links still waiting for an address should not jump to the top
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+}
+
+/* ---------- scrolling: the opening drifts back, the rest arrives (the movement itself is in the CSS, under "movement") ---------- */
+function startScroll() {
+  var hero = document.getElementById('opening'), copy = document.getElementById('heroCopy'), sheet = document.getElementById('content');
+  // if the opening is taller than the window (large text, for example), let it scroll to its end before it stays put
+  function pin() { hero.style.top = Math.min(0, window.innerHeight - hero.offsetHeight) + 'px'; }
+  new ResizeObserver(pin).observe(hero); addEventListener('resize', pin);
+  // reached with the keyboard from further down: bring the opening back into view
+  hero.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible') && window.scrollY > hero.offsetHeight * .3) window.scrollTo(0, 0); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  function drift() {
+    var p = Math.min(1, window.scrollY / hero.offsetHeight);
+    sheet.style.setProperty('--lift', Math.min(1, p * 6).toFixed(2));
+    if (getComputedStyle(hero).position !== 'sticky') p = 0;
+    copy.style.opacity = p ? Math.max(0, 1 - p * 1.2) : ''; copy.style.transform = p ? 'translateY(' + (-70 * p).toFixed(1) + 'px)' : '';
+  }
+  addEventListener('scroll', drift, { passive: true }); drift();
+
+  var RISE = '.field li, .about .frame, .logos li, .about > :last-child > *, .title, .head .cv, .rows li, .news li, .honors li, .why > *, .tree li, .project, .shot, .contact .wrap > *';
+  var parts = Array.prototype.slice.call(document.querySelectorAll('.sheet :is(' + RISE + ')'));
+  function ahead(el) { return el.getBoundingClientRect().top > window.innerHeight * .9; }
+  var under = '-' + (document.getElementById('siteNav').offsetHeight + 62) + 'px 0px ';     // what lies behind the menu bar does not count (waiting parts sit up to 60 px lower)
+  var eye = new IntersectionObserver(function (list) {
+    var n = 0;
+    list.forEach(function (e) {
+      var el = e.target;
+      if (!e.isIntersecting && e.boundingClientRect.top > window.innerHeight / 2) return;      // still further down
+      eye.unobserve(el);
+      if (!e.isIntersecting) { el.classList.remove('wait'); return; }     // skipped by a jump: simply be there
+      el.style.setProperty('--late', Math.min(n++, 5) * .1 + 's'); el.classList.add('is-in');
+      setTimeout(function () { el.classList.remove('wait', 'is-in'); el.style.removeProperty('--late'); }, 2400);
+    });
+  }, { rootMargin: under + '-7% 0px' });
+  parts.forEach(function (el) { if (ahead(el)) { el.classList.add('wait'); eye.observe(el); } });
+
+  // where the browser cannot tie movement to scrolling, each section slides in once, when it is reached
+  if (!(window.CSS && CSS.supports('animation-timeline: view()'))) {
+    var slide = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (!e.isIntersecting && e.boundingClientRect.top > window.innerHeight / 2) return; slide.unobserve(e.target); e.target.classList.remove('is-low'); });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.win').forEach(function (el) { if (ahead(el)) { el.classList.add('is-low'); slide.observe(el); } });
+  }
+
+  // the line through the schools draws itself, one school after the other
+  var walk = new IntersectionObserver(function (list) {
+    var n = 0;
+    list.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top > window.innerHeight / 2) return;
+      walk.unobserve(e.target); e.target.style.setProperty('--late', (e.isIntersecting ? n++ * .3 : 0) + 's'); e.target.classList.remove('is-ahead');
+    });
+  }, { rootMargin: under + '-18% 0px' });
+  document.querySelectorAll('.path li').forEach(function (el) { if (ahead(el)) { el.classList.add('is-ahead'); walk.observe(el); } });
+}
+
+/* ---------- photo viewer ---------- */
+function startViewer() {
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot')), box = document.getElementById('viewer');
+  var img = document.getElementById('viewerImg'), cap = document.getElementById('viewerCap'), num = document.getElementById('viewerNum'), at = 0;
+  if (!shots.length || !box.showModal) return;       // without this, a click simply opens the photo
+  function show(i) {
+    at = (i + shots.length) % shots.length;
+    var s = shots[at];
+    img.src = s.href; img.alt = s.querySelector('img').alt;
+    cap.replaceChildren.apply(cap, Array.prototype.slice.call(s.querySelector('.shot__cap').cloneNode(true).childNodes));
+    num.textContent = (at + 1) + ' of ' + shots.length;
+    new Image().src = shots[(at + 1) % shots.length].href;
+  }
+  shots.forEach(function (s, i) { s.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); show(i); box.showModal(); document.body.style.overflow = 'hidden'; }); });
+  box.addEventListener('close', function () { document.body.style.overflow = ''; img.removeAttribute('src'); shots[at].focus({ preventScroll: true }); });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b && b.dataset.go) show(at + Number(b.dataset.go)); else if (b || e.target === img || e.target === box) box.close();
+  });
+  box.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) { show(at + (d < 0 ? 1 : -1)); e.preventDefault(); } x0 = null; });
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+startNav();
+startScroll();
+startViewer();
+startOpening();
+</script>
+</body>
+</html>
