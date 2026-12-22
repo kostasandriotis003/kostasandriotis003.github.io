@@ -41,8 +41,6 @@
                is the <svg>; a card also works without one.
   6. LINKS     Search for href="#" to find links that still
                need an address.
-               The "Updated" date beside the CV link is plain text:
-               change it when you replace the CV.
   7. THE DNA   Speed, size and angle are in startOpening() in
                the script. The letters it spells come from the
                tiles in class="seq__row". Where 3D is switched
@@ -268,11 +266,8 @@
   .after-paper { --over: var(--paper); } .after-foam { --over: var(--foam); } .after-deep { --over: var(--deep); }
   .title--long { max-width: 24em; }
   .title { font-size: clamp(1.95rem, 3.7vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.018em; }
-  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; }
   .link { display: inline-block; padding-block: .55rem; font-weight: 600; color: var(--lagoon); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--yellow); text-underline-offset: 5px; transition: text-decoration-color .2s; }
   .link:hover { text-decoration-color: var(--lagoon); }
-  .cv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; }
-  .cv__date { color: var(--ink-soft); }
 
   /* about */
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
@@ -629,7 +624,7 @@
       </div>
       <div>
         <h2 class="title">Overview</h2>
-        <p>I’m a PhD student in the Department of Ecology &amp; Evolutionary Biology at Yale, working with Professor <span translate="no">Thomas Near</span> on the phylogenomics and speciation of fishes. Before Yale, I did my undergrad in Biology at the University of the South (Sewanee), where fieldwork on salamanders, terrapins, and frogs pulled me into evolutionary biology in the first place, with additional research experience in Australia along the way.</p>
+        <p>I’m a PhD student in the Department of Ecology &amp; Evolutionary Biology at Yale, working with Professor <span translate="no">Thomas Near</span> on the phylogenomics and speciation of fishes. Before Yale, I did my undergrad in Integrative Biology at the University of the South (Sewanee), where fieldwork on salamanders, terrapins, and frogs pulled me into evolutionary biology in the first place, with additional research experience in Australia along the way.</p>
         <p>Outside the dissertation, I have been part of the TA team for Yale’s ichthyology, shark biology and introductory biology courses and help curate the fish collections at the Peabody Museum. I am also a Graduate Affiliate for Saybrook College, Vice President of External Partnerships for the Yale Graduate Student Consulting Club, and a member of the Yale Water Polo Team.</p>
         <dl class="facts">
           <div><dt>Based at</dt><dd>Dept. of Ecology &amp; Evolutionary Biology, Yale University</dd></div>
@@ -805,7 +800,7 @@
   <section id="publications">
     <div class="band win after-deep">
     <div class="wrap">
-      <div class="head"><h2 class="title">Publications &amp; talks</h2><p class="cv"><a href="#" class="link">Full CV (PDF)</a> <span class="cv__date">Updated: <time datetime="2027-01">January 2027</time></span></p></div>
+      <h2 class="title">Publications &amp; talks</h2>
       <ul class="rows">
         <li><p class="rows__key">Preprint</p><p translate="no"><strong>Andriotis, K.</strong>, Hodge, J.&nbsp;R., Brownstein, C.&nbsp;D., Alfaro, M.&nbsp;E., Wainwright, P.&nbsp;C., &amp; Near, T.&nbsp;J. (2026). <a href="https://doi.org/10.64898/2026.11.09.765357">A coral-linked adaptive radiation in butterflyfishes</a>. <em>bioRxiv</em>.</p></li>
         <li><p class="rows__key">Published</p><p translate="no">Brownstein, C.&nbsp;D., <strong>Andriotis, K.</strong>, Haynes, C.&nbsp;B., Sturm, N.&nbsp;D., Kuhajda, B.&nbsp;R., &amp; Near, T.&nbsp;J. (2025). <a href="https://bioone.org/journals/bulletin-of-the-peabody-museum-of-natural-history/volume-67/issue-1/014.067.0103/Geographic-Distribution-of-the-Birmingham-Darter-Etheostoma-birminghamense/10.3374/014.067.0103.full">Geographic distribution of the Birmingham Darter <em>Etheostoma birminghamense</em></a>. <em>Bulletin of the Peabody Museum of Natural History</em>, 67(1), 59–67.</p></li>
@@ -842,7 +837,7 @@
         <li>
           <p class="honors__when"><time datetime="2025-05">May 2025</time></p>
           <h3>Pi Sigma Alpha</h3>
-          <p>National Political Science Honor Society</p>
+          <p>National Political Honor Society</p>
         </li>
         <li>
           <p class="honors__when"><time datetime="2025-04">Apr 2025</time></p>
@@ -1561,7 +1556,7 @@ function startScroll() {
   }
   addEventListener('scroll', drift, { passive: true }); drift();
 
-  var RISE = '.field li, .about .frame, .logos li, .about > :last-child > *, .title, .head .cv, .rows li, .news li, .honors li, .why > *, .tree li, .project, .shot, .contact .wrap > *';
+  var RISE = '.field li, .about .frame, .logos li, .about > :last-child > *, .title, .rows li, .news li, .honors li, .why > *, .tree li, .project, .shot, .contact .wrap > *';
   var parts = Array.prototype.slice.call(document.querySelectorAll('.sheet :is(' + RISE + ')'));
   function ahead(el) { return el.getBoundingClientRect().top > window.innerHeight * .9; }
   var under = '-' + (document.getElementById('siteNav').offsetHeight + 62) + 'px 0px ';     // what lies behind the menu bar does not count (waiting parts sit up to 60 px lower)
